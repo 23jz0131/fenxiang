@@ -5,7 +5,6 @@ import com.wray.hjzdm.common.Constants;
 import com.wray.hjzdm.common.JwtUtil;
 import com.wray.hjzdm.common.Result;
 import com.wray.hjzdm.config.JwtProperties;
-import com.wray.hjzdm.dto.LocalLoginDTO;
 import com.wray.hjzdm.dto.UserLoginDTO;
 import com.wray.hjzdm.dto.UserRegisterDTO;
 import com.wray.hjzdm.entity.User;
@@ -14,7 +13,6 @@ import com.wray.hjzdm.dto.OperateDTO;
 import com.wray.hjzdm.dto.QueryDTO;
 import com.wray.hjzdm.entity.Goods;
 import com.wray.hjzdm.service.UserBrowseHistoryService;
-import com.wray.hjzdm.vo.UserLoginVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.slf4j.Logger;
@@ -73,11 +71,10 @@ public class UserController {
                 claims);
 
         // 构建返回对象
-        UserLoginVO loginVO = UserLoginVO.builder()
-                .id(user.getId())
-                .openid(user.getOpenid())
-                .token(token)
-                .build();
+        Map<String, Object> loginVO = new HashMap<>();
+        loginVO.put("id", user.getId());
+        loginVO.put("openid", user.getOpenid());
+        loginVO.put("token", token);
 
         return Result.success(loginVO);
     }

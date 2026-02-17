@@ -23,8 +23,6 @@ public interface GoodsService extends IService<Goods> {
 
     Goods queryGoodsDetail(Long goodsId);
 
-    Set<Long> queryGoodsLike(Long goodsId);
-
     List<Goods> queryGoodsByName(String query);
 
     void like(OperateDTO operateDto);
@@ -61,7 +59,7 @@ public interface GoodsService extends IService<Goods> {
      * <p>
      * - 自动聚合同名商品
      * - 返回最低价
-     * - 支持多平台（Rakuten / Yahoo / Amazon）
+     * - 支持多平台（Rakuten / Yahoo）
      */
     List<CompareGroupDTO> compareGoods(QueryDTO queryDto);
 

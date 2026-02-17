@@ -2,7 +2,7 @@ package com.wray.hjzdm.controller;
 
 import com.wray.hjzdm.common.Result;
 import com.wray.hjzdm.dto.UserRegisterDTO;
-import com.wray.hjzdm.vo.UserLoginVO;
+
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;

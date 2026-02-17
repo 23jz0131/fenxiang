@@ -18,9 +18,7 @@ const Header: React.FC = () => {
   const isProfilePage = location.pathname.includes('/profile');
   const isLoginPage = location.pathname === '/login' || location.pathname === '/register';
   const isCommunityPage = location.pathname === '/community';
-  const isRegisterPage = location.pathname === '/register'; // Also treat register separately for consistency
-  const isDisclosureCollectionPage = location.pathname === '/my-disclosure-collection';
-  const isMyTipPage = location.pathname === '/my-tip';
+  const isRegisterPage = location.pathname === '/register';
 
 
 
@@ -174,7 +172,7 @@ const Header: React.FC = () => {
           )}
         </div>
       </div>
-      {!isComparePage && !isHomePage && !isAdminPage && !isProfilePage && !isLoginPage && !isCommunityPage && !isRegisterPage && !isDisclosureCollectionPage && !isMyTipPage && (
+      {!isComparePage && !isHomePage && !isAdminPage && !isProfilePage && !isLoginPage && !isCommunityPage && !isRegisterPage && (
         <div className="header-search">
           <form onSubmit={handleSearch}>
             <input 

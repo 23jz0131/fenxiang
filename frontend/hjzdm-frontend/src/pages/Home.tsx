@@ -44,10 +44,10 @@ const Home: React.FC = () => {
 
   const fetchRecommendedProducts = async () => {
     setLoading(true);
+    const collected: Product[] = [];
     try {
       // 優先的に実際のプラットフォームデータを使用：人気キーワードに対して価格比較検索を実行し、最安値商品を集計
       const querySeeds = ['iPhone 15', 'MacBook Air', 'Nintendo Switch', 'Sony WH-1000XM5', 'iPad Air'];
-      const collected: Product[] = [];
 
       for (const q of querySeeds) {
         try {
@@ -82,7 +82,7 @@ const Home: React.FC = () => {
           // 単個キーワード失敗時他のキーワードにフォールバック
           console.warn('compareGoods failed for', q, e);
         }
-        if (collected.length >= 10) break;
+
       }
 
       // 価格比較データが不足している場合は、単一プラットフォーム（楽天）検索にフォールバック

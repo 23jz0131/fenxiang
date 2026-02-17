@@ -19,9 +19,9 @@ interface Disclosure {
   imgUrl?: string;            // 图片URL（可选）
   createTime: string;         // 创建时间
   authorName?: string;        // 作者名称（可选）
-  likeCount?: number;         // 点赞数量（可选）
+
   collectCount?: number;      // 收藏数量（可选）
-  likedByCurrentUser?: boolean; // 当前用户是否已点赞（可选）
+
 }
 
 /**
@@ -40,8 +40,8 @@ interface Comment {
   hasLike?: boolean;          // 是否有点赞（可选）
   status: number;             // 评论状态
   publisher?: boolean;        // 是否为发布者（可选）
-  likeCount?: number;         // 点赞数量（可选）
-  likedByCurrentUser?: boolean; // 当前用户是否已点赞（可选）
+
+
 }
 
 /**

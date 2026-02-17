@@ -89,12 +89,6 @@ public class User implements Serializable {
     // @Column(name = "EMAIL")
     // private String email;
     /**
-     * 用户头像URL
-     * 存储用户上传的头像图片地址
-     */
-    @Column(name = "AVATAR")
-    private String avatar;
-    /**
      * 用户注册时间
      * 记录用户账户创建的时间戳
      */

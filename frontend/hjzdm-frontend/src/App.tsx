@@ -15,17 +15,9 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 
 import SubmitDisclosurePage from './pages/SubmitDisclosurePage';
-// 测试组件已移除
-// import CollectionCountTest from './components/CollectionCountTest';
-// import DateTestPage from './pages/DateTestPage';
-// import TestProfileSave from './pages/TestProfileSave';
-// import UserSwitchTest from './pages/UserSwitchTest';
-// import MyDisclosureCollectionPage from './pages/MyDisclosureCollectionPage';
+
 import './App.css';
-// 样式文件已移除
-// import './styles/breakpoints.css'; // 导入响应式设计规范
-// import './styles/touch-friendly.css'; // 导入触摸友好样式
-// import './styles/typography.css'; // 导入字体和间距响应式样式
+
 
 function App() {
   return (

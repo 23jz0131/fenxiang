@@ -34,7 +34,6 @@ public class GoodsDTO {
      * 平台类型
      * 10 = 乐天
      * 20 = Yahoo
-     * 30 = Amazon / Keepa
      */
     private Integer mallType;
 }

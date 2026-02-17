@@ -119,29 +119,7 @@ public class Goods implements Serializable {
     @TableField(exist = false)
     private List<String> picsUrl;
 
-    /**
-     * 是否点赞
-     */
-    @TableField(exist = false)
-    private boolean isLike;
 
-    /**
-     * 是否收藏
-     */
-    @TableField(exist = false)
-    private boolean isCollect;
-
-    /**
-     * 点赞数
-     */
-    @TableField(exist = false)
-    private Long likeCount = 0L;
-
-    /**
-     * 收藏数量
-     */
-    @TableField(exist = false)
-    private Long collectCount = 0L;
 
 }
 

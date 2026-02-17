@@ -11,7 +11,7 @@ const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
 
   // 用户基本信息状态
-  const [profile, setProfile] = useState<{ id: number; name: string; nickname?: string; avatar?: string; gender?: number; age?: number; birthDate?: string } | null>(null);
+  const [profile, setProfile] = useState<{ id: number; name: string; nickname?: string } | null>(null);
   
   // 错误信息状态
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -107,9 +107,7 @@ const ProfilePage: React.FC = () => {
         setProfile({
           id: 1,
           name: 'テストユーザー',
-          nickname: 'テストニックネーム',
-          gender: 1,
-          birthDate: '1990-01-01'
+          nickname: 'テストニックネーム'
         });
         setErrorMsg('API接続エラーのため、テストデータを表示しています');
         return;
@@ -121,9 +119,7 @@ const ProfilePage: React.FC = () => {
         setProfile({
           id: 1,
           name: 'テストユーザー',
-          nickname: 'テストニックネーム',
-          gender: 1,
-          birthDate: '1990-01-01'
+          nickname: 'テストニックネーム'
         });
         setErrorMsg('APIデータエラーのため、テストデータを表示しています');
         return;
@@ -141,9 +137,7 @@ const ProfilePage: React.FC = () => {
         setProfile({
           id: 1,
           name: 'テストユーザー',
-          nickname: 'テストニックネーム',
-          gender: 1,
-          birthDate: '1990-01-01'
+          nickname: 'テストニックネーム'
         });
         setErrorMsg(`APIエラー: ${errorMessage} (テストデータを表示)`);
         return;
@@ -156,31 +150,16 @@ const ProfilePage: React.FC = () => {
         setProfile({
           id: 1,
           name: 'テストユーザー',
-          nickname: 'テストニックネーム',
-          gender: 1,
-          birthDate: '1990-01-01'
+          nickname: 'テストニックネーム'
         });
         setErrorMsg('ユーザー情報が見つかりません。テストデータを表示しています');
         return;
       }
 
-      // 修复日期格式化问题，确保正确显示YYYY-MM-DD格式
-      let formattedBirthDate = '';
-      if (me.birthDate) {
-        const birthDateObj = new Date(me.birthDate);
-        // 确保年份是4位数
-        const year = birthDateObj.getFullYear();
-        const month = String(birthDateObj.getMonth() + 1).padStart(2, '0');
-        const day = String(birthDateObj.getDate()).padStart(2, '0');
-        formattedBirthDate = `${year}-${month}-${day}`;
-      }
-      
       setProfile({
         id: me.id,
         name: me.name || `ユーザー${me.id}`,
-        nickname: me.nickname,
-        avatar: me.avatar,
-        birthDate: formattedBirthDate
+        nickname: me.nickname
       });
       
       // 移除编辑表单初始化
@@ -302,42 +281,8 @@ const ProfilePage: React.FC = () => {
    */
 
   /**
-   * 计算年龄的辅助函数
-   * 根据出生日期计算当前年龄
-   * @param birthDate 出生日期字符串（YYYY-MM-DD格式）
-   * @returns number 计算得出的年龄
+   * 移除年龄计算功能
    */
-  const calculateAge = (birthDate: string): number => {
-    if (!birthDate) return 0;
-    
-    // 解析日期字符串，确保正确处理格式
-    let birth: Date;
-    if (birthDate.includes('T')) {
-      // ISO格式日期
-      birth = new Date(birthDate);
-    } else {
-      // YYYY-MM-DD格式日期
-      const parts = birthDate.split('-');
-      if (parts.length === 3) {
-        const year = parseInt(parts[0], 10);
-        const month = parseInt(parts[1], 10) - 1; // 月份从0开始
-        const day = parseInt(parts[2], 10);
-        birth = new Date(year, month, day);
-      } else {
-        birth = new Date(birthDate);
-      }
-    }
-    
-    const today = new Date();
-    let age = today.getFullYear() - birth.getFullYear();
-    const monthDiff = today.getMonth() - birth.getMonth();
-    
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-      age--;
-    }
-    
-    return age > 0 ? age : 0;
-  };
 
   /**
    * 移除保存用户资料功能
@@ -365,13 +310,6 @@ const ProfilePage: React.FC = () => {
                 <h1 className="user-display-name">
                   {profile?.nickname || profile?.name || 'ユーザー'}
                 </h1>
-                <div className="user-meta">
-                  {profile?.birthDate && (
-                    <span className="meta-item">
-                      {calculateAge(profile.birthDate)}歳
-                    </span>
-                  )}
-                </div>
               </div>
               
               <div className="edit-action">

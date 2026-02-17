@@ -1,7 +1,6 @@
 package com.wray.hjzdm.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.wray.hjzdm.dto.LocalLoginDTO;
 import com.wray.hjzdm.dto.UserLoginDTO;
 import com.wray.hjzdm.dto.UserRegisterDTO;
 import com.wray.hjzdm.entity.User;
@@ -35,49 +34,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      * @return User 登录成功的用户对象
      * @throws RuntimeException 当手机号为空或密码不符合要求时抛出异常
      */
-    public User localLogin(LocalLoginDTO dto) {
 
-        String phone = dto.getPhone();
-        String password = dto.getPassword();
-
-        // 验证手机号是否为空
-        if (!StringUtils.hasText(phone)) {
-            throw new RuntimeException("手机号不能为空");
-        }
-
-        // 查询该手机号是否已存在用户
-        User user = this.lambdaQuery()
-                .eq(User::getPhone, phone)
-                .one();
-
-        // 如果用户不存在，则自动创建新用户
-        if (user == null) {
-            if (!StringUtils.hasText(password) || password.length() < 6) {
-                throw new RuntimeException("密码至少6位");
-            }
-            user = User.builder()
-                    .phone(phone)
-                    .name("用户" + phone.substring(Math.max(0, phone.length() - 4)))
-                    .password(passwordEncoder.encode(password))
-                    .createTime(new Date())
-                    .build();
-            this.save(user);
-        } else {
-            if (StringUtils.hasText(user.getPassword())) {
-                if (!StringUtils.hasText(password) || !passwordEncoder.matches(password, user.getPassword())) {
-                    throw new RuntimeException("用户名或密码错误");
-                }
-            } else if (StringUtils.hasText(password)) {
-                if (password.length() < 6) {
-                    throw new RuntimeException("密码至少6位");
-                }
-                user.setPassword(passwordEncoder.encode(password));
-                this.updateById(user);
-            }
-        }
-
-        return user;
-    }
     
     /**
      * 用户名或邮箱登录实现

@@ -224,10 +224,7 @@ public class GoodsServiceImpl extends ServiceImpl<GoodsMapper, Goods> implements
         return new ArrayList<>();
     }
 
-    @Override
-    public Set<Long> queryGoodsLike(Long goodsId) {
-        return new HashSet<>();
-    }
+
 
     @Override
     public List<Goods> queryGoodsByName(String query) {

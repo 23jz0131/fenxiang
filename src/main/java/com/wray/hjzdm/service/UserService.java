@@ -1,7 +1,6 @@
 package com.wray.hjzdm.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.wray.hjzdm.dto.LocalLoginDTO;
 import com.wray.hjzdm.dto.UserLoginDTO;
 import com.wray.hjzdm.dto.UserRegisterDTO;
 import com.wray.hjzdm.entity.User;

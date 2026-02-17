@@ -12,8 +12,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wray.hjzdm.entity.GoodsLike;
-import com.wray.hjzdm.mapper.GoodsLikeMapper;
+
 
 @Configuration
 @EnableScheduling
