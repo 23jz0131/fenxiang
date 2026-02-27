@@ -1,51 +1,89 @@
+// ================================================
+// 📝 注册页面组件 - 新用户账户创建
+// ================================================
+
+// 📦 导入必要的React核心库
 import React, { useState } from 'react';
+// 🔄 导入路由相关组件
 import { useNavigate, Link } from 'react-router-dom';
+// 🔧 导入用户API服务
 import { userApi } from '../services/api';
+// 🎨 导入页面样式
 import './RegisterPage.css';
 
+// 🌐 API基础URL配置
 const apiBaseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
 
+// ================================================
+// 📊 注册表单数据接口
+// ================================================
 interface RegisterFormData {
-  username: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
+  username: string;      // 用户名
+  email: string;         // 邮箱地址
+  password: string;      // 登录密码
+  confirmPassword: string; // 确认密码
 }
 
+// ================================================
+// 📝 注册页面主组件
+// ================================================
 const RegisterPage: React.FC = () => {
+  // 📝 表单数据状态管理
   const [formData, setFormData] = useState<RegisterFormData>({
     username: '',
     email: '',
     password: '',
     confirmPassword: ''
   });
+  
+  // ❌ 错误信息状态
   const [error, setError] = useState<string | null>(null);
+  
+  // ✅ 成功信息状态
   const [success, setSuccess] = useState<string | null>(null);
+  
+  // ⏳ 加载状态
   const [loading, setLoading] = useState(false);
+  
+  // 🧭 路由导航钩子
   const navigate = useNavigate();
 
+  // ================================================
+  // 📝 表单输入处理函数
+  // 实时更新表单数据并清除提示信息
+  // ================================================
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    
+    // 更新对应的表单字段
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
-    // 清除错误和成功信息
+    
+    // 用户开始输入时清除提示信息
     if (error) setError(null);
     if (success) setSuccess(null);
   };
 
+  // ================================================
+  // ✅ 表单验证函数
+  // 验证用户输入是否符合要求
+  // ================================================
   const validateForm = (): boolean => {
+    // 🔐 密码一致性验证
     if (formData.password !== formData.confirmPassword) {
       setError('パスワードが一致しません。');
       return false;
     }
     
+    // 🔒 密码长度验证
     if (formData.password.length < 6) {
       setError('パスワードは6文字以上である必要があります。');
       return false;
     }
     
+    // 📧 邮箱格式验证
     if (!/\S+@\S+\.\S+/.test(formData.email)) {
       setError('有効なメールアドレスを入力してください。');
       return false;
@@ -54,19 +92,25 @@ const RegisterPage: React.FC = () => {
     return true;
   };
 
+  // ================================================
+  // 📤 注册提交处理函数
+  // 验证并处理用户注册逻辑
+  // ================================================
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // 先进行表单验证
     if (!validateForm()) {
       return;
     }
     
+    // 设置加载状态并清除提示信息
     setLoading(true);
     setError(null);
     setSuccess(null);
 
     try {
-      // 実際のAPIを呼び出す - 登録エンドポイント
+      // 📡 调用后端注册API接口
       const response = await userApi.register({
         username: formData.username,
         email: formData.email,

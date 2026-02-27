@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { notificationApi } from '../services/api';
-import { useWebSocket } from '../services/websocketService'; // Import WebSocket hook
+import { useWebSocket } from '../services/websocketService'; // WebSocketフックをインポート
 
 interface Notification {
   id: number;
@@ -19,23 +19,21 @@ const NotificationPage: React.FC = () => {
   // WebSocketを使用してリアルタイム通知を受信
   useWebSocket({
     onMessage: (message) => {
-      console.log('Received WebSocket message:', message);
       if (message.type === 'notification') {
         // 新しい通知を受け取ったときにリストを更新
         load();
       }
     },
     onOpen: () => {
-      console.log('WebSocket connected for notifications');
+      // WebSocket接続成功
     },
     onClose: (event) => {
-      console.log('WebSocket disconnected:', event);
+      // WebSocket切断
     },
     onError: (error) => {
       console.error('WebSocket error:', error);
     },
     onNotification: (notification) => {
-      console.log('Received notification via WebSocket:', notification);
       // リアルタイム通知を受け取ったときにリストを更新
       load();
     }
@@ -45,9 +43,17 @@ const NotificationPage: React.FC = () => {
     try {
       setLoading(true);
       const res = await notificationApi.getMyNotifications();
-      setList(res.data?.data || []);
+      
+      // 检查API响应
+      if (res?.data?.code === 200) {
+        setList(res.data?.data || []);
+      } else {
+        throw new Error(res?.data?.message || '获取通知列表失败');
+      }
     } catch (e) {
-      console.error(e);
+      console.error('加载通知列表失败:', e);
+      setList([]); // 设置为空数组而不是保持原状态
+      alert('获取通知列表失败，请刷新页面重试');
     } finally {
       setLoading(false);
     }
@@ -58,33 +64,76 @@ const NotificationPage: React.FC = () => {
   }, []);
 
   const handleRead = async (id: number) => {
+    // 保存原始状态用于回滚
+    const originalList = [...list];
+    
     // 楽観的更新
     setList(prev => prev.map(it => it.id === id ? { ...it, isRead: 1 } : it));
+    
     try {
-      await notificationApi.markAsRead(id);
+      const response = await notificationApi.markAsRead(id);
+      
+      // 检查API响应
+      if (response?.data?.code !== 200) {
+        throw new Error(response?.data?.message || '标记已读失败');
+      }
+      
+      // 通知标记成功
     } catch (e) {
-      console.error(e);
+      console.error('标记通知为已读失败:', e);
+      // 回滚到原始状态
+      setList(originalList);
+      alert('通知标记失败，请稍后重试');
     }
   };
 
   const handleReadAll = async () => {
+    // 保存原始状态用于回滚
+    const originalList = [...list];
+    
+    // 楽観的更新
     setList(prev => prev.map(it => ({ ...it, isRead: 1 })));
+    
     try {
-      await notificationApi.markAllAsRead();
+      const response = await notificationApi.markAllAsRead();
+      
+      // 检查API响应
+      if (response?.data?.code !== 200) {
+        throw new Error(response?.data?.message || '全部标记已读失败');
+      }
+      
+      // 全ての通知を既読に設定
+      alert('所有通知已标记为已读');
     } catch (e) {
-      console.error(e);
+      console.error('标记所有通知为已读失败:', e);
+      // 回滚到原始状态
+      setList(originalList);
+      alert('批量标记失败，请稍后重试');
     }
   };
 
   const handleDelete = async (id: number) => {
     if (window.confirm('この通知を削除してもよろしいですか？')) {
+      // 保存原始状态用于回滚
+      const originalList = [...list];
+      
       try {
-        await notificationApi.deleteNotification(id);
-        // 通知リストを更新
+        const response = await notificationApi.deleteNotification(id);
+        
+        // 检查API响应
+        if (response?.data?.code !== 200) {
+          throw new Error(response?.data?.message || '删除通知失败');
+        }
+        
+        // 更新通知列表
         setList(prev => prev.filter(it => it.id !== id));
+        // 通知削除成功
+        alert('通知已删除');
       } catch (e) {
-        console.error(e);
-        alert('通知の削除に失敗しました');
+        console.error('删除通知失败:', e);
+        // 回滚到原始状态
+        setList(originalList);
+        alert('通知删除失败，请稍后重试');
       }
     }
   };

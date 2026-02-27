@@ -16,17 +16,39 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 🛒 乐天市场API工具类
+ * 负责调用乐天市场的商品搜索API
+ * 就像一个专门对接乐天的客服代表
+ */
 @Component
 public class RakutenIchibaApiUtil {
     
+    /**
+     * 📝 日志记录器
+     * 记录API调用的详细过程，方便排查问题
+     */
     private static final Logger logger = LoggerFactory.getLogger(RakutenIchibaApiUtil.class);
     
+    /**
+     * 🔑 乐天API的应用ID
+     * 相当于访问乐天API的门票
+     * 从配置文件application.yaml中读取
+     */
     @Value("${rakuten.app-id:#{null}}")
     private String appId;
     
+    /**
+     * 🤝 乐天联盟ID（可选）
+     * 用于跟踪推广效果
+     */
     @Value("${rakuten.affiliate-id:#{null}}")
     private String affiliateId;
     
+    /**
+     * 🌐 乐天API的基础URL
+     * 固定不变的API入口地址
+     */
     private static final String RAKUTEN_API_URL = "https://app.rakuten.co.jp/services/api/IchibaItem/Search/20170706";
     
     /**
@@ -142,17 +164,24 @@ public class RakutenIchibaApiUtil {
     }
     
     /**
-     * 从图片URL数组中提取第一张图片
+     * 🖼️ 从图片URL数组中提取第一张图片的方法
+     * @param imageUrls 图片URL数组
+     * @return 第一张图片的URL地址
+     * 
+     * 说明：乐天API返回的图片是一个数组，我们只需要第一张
      */
     private String extractImageUrl(com.alibaba.fastjson2.JSONArray imageUrls) {
         try {
+            // 检查数组是否有效且不为空
             if (imageUrls != null && imageUrls.size() > 0) {
+                // 获取第一个图片对象
                 JSONObject firstImage = imageUrls.getJSONObject(0);
+                // 返回图片URL
                 return firstImage.getString("imageUrl");
             }
         } catch (Exception e) {
             logger.warn("提取图片URL时出错: {}", e.getMessage());
         }
-        return "";
+        return "";  // 出错时返回空字符串
     }
 }

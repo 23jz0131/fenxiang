@@ -22,7 +22,7 @@ public interface GoodsMapper extends BaseMapper<Goods> {
 
     List<Goods> queryMyCollect(@Param("userId") Long userId);
 
-    List<Goods> queryBrowseHistory(@Param("userId") Long userId);
+    // 浏览历史查询方法已移除
 
     /**
      * Search goods with dynamic attribute filtering

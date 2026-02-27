@@ -28,8 +28,7 @@ public class HandlerConfig implements WebMvcConfigurer {
     @Autowired
     private JwtTokenUserInterceptor jwtTokenUserInterceptor;
 
-    @Autowired
-    private LoginUserHandlerMethodArgumentResolver loginUserHandlerMethodArgumentResolver;
+    // LoginUserHandlerMethodArgumentResolver は削除済み
 
     @org.springframework.beans.factory.annotation.Value("${file.upload-path}")
     private String uploadPath;

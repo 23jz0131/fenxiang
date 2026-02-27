@@ -147,28 +147,8 @@ public class DisclosureController {
     }
 
     /**
-     * 点赞功能已删除
-     * 原like接口方法已被移除
-     */
-
-    /**
-     * 取消点赞功能已删除
-     * 原unlike接口方法已被移除
-     */
-
-    /**
-     * 收藏功能已删除
-     * 原collect接口方法已被移除
-     */
-
-    /**
-     * 取消收藏功能已删除
-     * 原uncollect接口方法已被移除
-     */
-
-    /**
-     * 查询我的收藏功能已删除
-     * 原myCollect接口方法已被移除
+     * 点赞和收藏功能已移除
+     * 相关接口包括：like, unlike, collect, uncollect, myCollect
      */
     
     /**

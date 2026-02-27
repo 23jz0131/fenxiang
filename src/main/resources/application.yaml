@@ -14,7 +14,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://gateway01.ap-northeast-1.prod.aws.tidbcloud.com:4000/fortune500?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&requireSSL=true&verifyServerCertificate=false&allowPublicKeyRetrieval=true
     username: 2eXmMXiGeCt9iz7.root
-    password: 00KpH8EmSBk7A3ET
+    password: c192utG3xZNDFuOL
     # Druid连接池配置
     druid:
       driver-class-name: com.mysql.cj.jdbc.Driver

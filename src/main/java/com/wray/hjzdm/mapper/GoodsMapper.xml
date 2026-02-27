@@ -29,20 +29,7 @@
         WHERE GOODS_ID IN (SELECT GOODS_ID FROM GOODS_COLLECT WHERE USER_ID = #{userId})
     </select>
 
-    <select id="queryBrowseHistory"
-            resultType="com.wray.hjzdm.entity.Goods">
-        SELECT G.GOODS_ID,
-               G.GOODS_NAME,
-               G.GOODS_NUMBER,
-               G.GOODS_PRICE,
-               G.GOODS_LINK,
-               G.IMG_URL,
-               H.BROWSE_TIME as CREATE_TIME
-        FROM GOODS G
-        INNER JOIN USER_BROWSE_HISTORY H ON G.GOODS_ID = H.GOODS_ID
-        WHERE H.USER_ID = #{userId}
-        ORDER BY H.BROWSE_TIME DESC
-    </select>
+    <!-- 浏览历史查询SQL已移除 -->
 
     <select id="queryGoodsWithAttrs" resultType="com.wray.hjzdm.entity.Goods">
         SELECT * FROM GOODS g

@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/notification")
@@ -28,34 +29,83 @@ public class NotificationController {
         return Result.success(list);
     }
 
-    @PostMapping("/read")
-    public Result markAsRead(@RequestBody Notification notification) {
-        notificationService.markAsRead(notification.getId());
-        return Result.success("ok");
+    @PostMapping("/markAsRead")
+    public Result markAsRead(@RequestBody Map<String, Object> payload) {
+        Long notificationId = null;
+        try {
+            Object idObj = payload.get("notificationId");
+            if (idObj instanceof Number) {
+                notificationId = ((Number) idObj).longValue();
+            } else if (idObj instanceof String) {
+                notificationId = Long.parseLong((String) idObj);
+            }
+        } catch (Exception e) {
+            return Result.error("无效的通知ID");
+        }
+        
+        if (notificationId == null) {
+            return Result.error("缺少通知ID");
+        }
+        
+        try {
+            notificationService.markAsRead(notificationId);
+            return Result.success("标记已读成功");
+        } catch (Exception e) {
+            return Result.error("标记已读失败: " + e.getMessage());
+        }
     }
 
-    @PostMapping("/readAll")
+    @PostMapping("/markAllAsRead")
     public Result markAllAsRead() {
         Long userId = BaseContext.getCurrentId();
         if (userId == null) {
             return Result.error("未登录");
         }
-        notificationService.markAllAsRead(userId);
-        return Result.success("ok");
+        try {
+            notificationService.markAllAsRead(userId);
+            return Result.success("全部标记已读成功");
+        } catch (Exception e) {
+            return Result.error("批量标记失败: " + e.getMessage());
+        }
     }
     
     @PostMapping("/delete")
-    public Result deleteNotification(@RequestBody Notification notification) {
+    public Result deleteNotification(@RequestBody Map<String, Object> payload) {
         Long userId = BaseContext.getCurrentId();
         if (userId == null) {
             return Result.error("未登录");
         }
+        
+        Long notificationId = null;
+        try {
+            Object idObj = payload.get("notificationId");
+            if (idObj instanceof Number) {
+                notificationId = ((Number) idObj).longValue();
+            } else if (idObj instanceof String) {
+                notificationId = Long.parseLong((String) idObj);
+            }
+        } catch (Exception e) {
+            return Result.error("无效的通知ID");
+        }
+        
+        if (notificationId == null) {
+            return Result.error("缺少通知ID");
+        }
+        
         // 验证通知是否属于当前用户
-        Notification dbNotification = notificationService.getById(notification.getId());
-        if (dbNotification == null || !dbNotification.getUserId().equals(userId)) {
+        Notification dbNotification = notificationService.getById(notificationId);
+        if (dbNotification == null) {
+            return Result.error("通知不存在");
+        }
+        if (!dbNotification.getUserId().equals(userId)) {
             return Result.error("无权删除此通知");
         }
-        notificationService.deleteNotification(notification.getId());
-        return Result.success("ok");
+        
+        try {
+            notificationService.deleteNotification(notificationId);
+            return Result.success("删除成功");
+        } catch (Exception e) {
+            return Result.error("删除失败: " + e.getMessage());
+        }
     }
 }

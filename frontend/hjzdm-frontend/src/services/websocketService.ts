@@ -21,12 +21,22 @@ class WebSocketService {
     // 在生产环境中，根据实际部署情况连接到后端WebSocket服务
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     
-    // 使用与当前页面相同的主机和端口，适用于开发环境的代理转发
-    const wsHost = window.location.hostname;
-    const wsPort = window.location.port;
+    // 開発環境ではバックエンドのポート9090に直接接続
+    // 本番環境では同じホストとポートを使用（CDNやプロキシ経由）
+    const isDevelopment = process.env.NODE_ENV === 'development';
     
-    // 如果当前页面使用的是HTTP(S)默认端口（80或443），则WebSocket URL中不包含端口
-    const wsUrl = wsPort ? `${protocol}//${wsHost}:${wsPort}/ws` : `${protocol}//${wsHost}/ws`;
+    if (isDevelopment) {
+      // 開発環境: バックエンドのWebSocketサーバーに直接接続
+      const backendHost = 'localhost';
+      const backendPort = '9090';
+      const wsProtocol = protocol === 'wss:' ? 'wss:' : 'ws:';
+      var wsUrl = `${wsProtocol}//${backendHost}:${backendPort}/ws`;
+    } else {
+      // 本番環境: 現在のページと同じホストとポートを使用
+      const wsHost = window.location.hostname;
+      const wsPort = window.location.port;
+      var wsUrl = wsPort ? `${protocol}//${wsHost}:${wsPort}/ws` : `${protocol}//${wsHost}/ws`;
+    }
     
     console.log('Attempting to connect to WebSocket:', wsUrl);
 

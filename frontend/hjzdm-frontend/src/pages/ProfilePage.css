@@ -1,102 +1,136 @@
-/* 全局容器 */
+/* ================================================
+   🌍 全局容器
+   ================================================ */
 .profile-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;                    /* 最小高度为视口高度 */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 渐变背景 */
+  padding: 20px;                        /* 内边距 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* 字体族 */
 }
 
+/* ================================================
+   📐 页面布局
+   ================================================ */
 .profile-layout {
-  display: flex;
-  gap: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
+  display: flex;                        /* 弹性布局 */
+  gap: 24px;                            /* 元素间距 */
+  max-width: 1400px;                    /* 最大宽度 */
+  margin: 0 auto;                       /* 居中对齐 */
 }
 
+/* ================================================
+   📱 主要内容区域
+   ================================================ */
 .main-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  flex: 1;                              /* 弹性增长 */
+  display: flex;                        /* 弹性布局 */
+  flex-direction: column;               /* 垂直排列 */
+  gap: 24px;                            /* 元素间距 */
 }
 
+/* ================================================
+   📋 侧边栏内容
+   ================================================ */
 .sidebar-content {
-  width: 280px;
-  flex-shrink: 0;
+  width: 280px;                         /* 固定宽度 */
+  flex-shrink: 0;                       /* 不允许收缩 */
 }
 
-/* 用户头部信息 */
+/* ================================================
+   👤 用户头部信息
+   ================================================ */
 .user-header {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 32px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.95); /* 半透明白色背景 */
+  backdrop-filter: blur(20px);           /* 背景模糊效果 */
+  border-radius: 24px;                   /* 圆角 */
+  padding: 32px;                         /* 内边距 */
+  display: flex;                         /* 弹性布局 */
+  align-items: center;                   /* 垂直居中 */
+  gap: 24px;                             /* 元素间距 */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* 边框 */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* 过渡动画 */
 }
 
+/* ================================================
+   🖱️ 用户头像悬停效果
+   ================================================ */
 .user-header:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);           /* 向上移动2px */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15); /* 增强阴影 */
 }
 
+/* ================================================
+   📷 用户头像区域
+   ================================================ */
 .user-avatar-section {
-  flex-shrink: 0;
+  flex-shrink: 0;                        /* 不允许收缩 */
 }
 
+/* ================================================
+   🟡 头像占位符
+   ================================================ */
 .avatar-placeholder {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  font-weight: 700;
-  color: white;
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  width: 80px;                           /* 宽度 */
+  height: 80px;                          /* 高度 */
+  border-radius: 50%;                    /* 圆形 */
+  background: linear-gradient(135deg, #667eea, #764ba2); /* 渐变背景 */
+  display: flex;                         /* 弹性布局 */
+  align-items: center;                   /* 垂直居中 */
+  justify-content: center;               /* 水平居中 */
+  font-size: 32px;                       /* 字体大小 */
+  font-weight: 700;                      /* 字体粗细 */
+  color: white;                          /* 白色文字 */
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3); /* 阴影 */
 }
 
+/* ================================================
+   ℹ️ 用户信息区域
+   ================================================ */
 .user-info-section {
-  flex: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex: 1;                               /* 弹性增长 */
+  display: flex;                         /* 弹性布局 */
+  justify-content: space-between;        /* 两端对齐 */
+  align-items: center;                   /* 垂直居中 */
 }
 
+/* ================================================
+   📋 用户主要信息
+   ================================================ */
 .user-main-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: flex;                         /* 弹性布局 */
+  flex-direction: column;                /* 垂直排列 */
+  gap: 8px;                              /* 元素间距 */
 }
 
+/* ================================================
+   🏷️ 用户显示名称
+   ================================================ */
 .user-display-name {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  color: #1a1a1a;
-  letter-spacing: -0.5px;
+  margin: 0;                             /* 无外边距 */
+  font-size: 28px;                       /* 字体大小 */
+  font-weight: 800;                      /* 字体粗细 */
+  color: #1a1a1a;                        /* 文字颜色 */
+  letter-spacing: -0.5px;                /* 字母间距 */
 }
 
+/* ================================================
+   ✏️ 编辑资料按钮
+   ================================================ */
 .edit-profile-btn {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 16px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #667eea, #764ba2); /* 渐变背景 */
+  color: white;                          /* 白色文字 */
+  border: none;                          /* 无边框 */
+  padding: 12px 24px;                    /* 内边距 */
+  border-radius: 16px;                   /* 圆角 */
+  font-weight: 600;                      /* 字体粗细 */
+  font-size: 14px;                       /* 字体大小 */
+  cursor: pointer;                       /* 手型光标 */
+  display: flex;                         /* 弹性布局 */
+  align-items: center;                   /* 垂直居中 */
+  gap: 8px;                              /* 元素间距 */
+  transition: all 0.3s ease;             /* 过渡动画 */
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3); /* 阴影 */
 }
 
 .edit-profile-btn:hover {

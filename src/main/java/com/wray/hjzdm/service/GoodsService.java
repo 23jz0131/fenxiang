@@ -3,7 +3,7 @@ package com.wray.hjzdm.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.wray.hjzdm.dto.CompareGroupDTO;
-import com.wray.hjzdm.dto.OperateDTO;
+// OperateDTO import removed (点赞功能已删除)
 import com.wray.hjzdm.dto.QueryDTO;
 import com.wray.hjzdm.entity.Goods;
 
@@ -25,23 +25,13 @@ public interface GoodsService extends IService<Goods> {
 
     List<Goods> queryGoodsByName(String query);
 
-    void like(OperateDTO operateDto);
-
-    void dislike(OperateDTO operateDto);
-
-    void collect(OperateDTO operateDto);
-
-    void cancelCollect(OperateDTO operateDto);
-
-    void pullLikedGoods(Long id);
-
-    List<Goods> queryLikedGoods();
+    // 点赞相关方法已删除
 
     List<Goods> queryMyGoods(QueryDTO queryDto);
 
     boolean delete(Long goodsId);
 
-    List<Goods> queryMyCollect(QueryDTO queryDto);
+    // queryMyCollect方法已删除（依赖已删除的GoodsCollect）
 
     Page<Goods> queryByCondition(QueryDTO queryDto);
 

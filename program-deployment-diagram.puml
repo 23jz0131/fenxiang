@@ -1,0 +1,285 @@
+@startuml
+' 極愛奶茶电商比价系统 配置図（デプロイメント図）
+
+' デバイスノード定義
+node "開発環境" {
+    node "ローカル開発マシン" as devMachine {
+        [IntelliJ IDEA] as ide
+        [Node.jsサーバー\nPort: 3000] as frontendDev
+        [Spring Bootアプリ\nPort: 9090] as backendDev
+        [MySQL開発DB] as devDb
+    }
+}
+
+node "テスト環境" {
+    node "Renderテストサーバー" as testServer {
+        [フロントエンドコンテナ] as frontendTest
+        [バックエンドコンテナ] as backendTest
+        [TiDB CloudテストDB] as testDb
+    }
+}
+
+node "本番環境" {
+    node "Render本番サーバー" as prodServer {
+        [フロントエンド本番] as frontendProd
+        [バックエンド本番] as backendProd
+        [TiDB Cloud本番DB] as prodDb
+    }
+    node "CDNネットワーク" as cdn {
+        [Cloudflare CDN] as cloudflare
+    }
+}
+
+node "外部サービス" {
+    [楽天市場API] as rakutenApi
+    [YahooショッピングAPI] as yahooApi
+    [メール通知サービス] as emailService
+}
+
+' 接続関係
+devMachine --> testServer : デプロイ
+testServer --> prodServer : 本番デプロイ
+
+frontendDev --> backendDev : API通信
+backendDev --> devDb : データアクセス
+
+frontendTest --> backendTest : API通信
+backendTest --> testDb : データアクセス
+backendTest --> rakutenApi : 商品検索
+backendTest --> yahooApi : 商品検索
+
+frontendProd --> backendProd : API通信
+backendProd --> prodDb : データアクセス
+backendProd --> rakutenApi : 本番API
+backendProd --> yahooApi : 本番API
+backendProd --> emailService : 通知送信
+
+cdn --> frontendProd : 静的コンテンツ配信
+
+note right of devMachine
+  開発環境特徴:
+  • ローカルでのフルスタック開発
+  • ホットリロード対応
+  • デバッグ機能完備
+end note
+
+note right of prodServer
+  本番環境特徴:
+  • 自動スケーリング対応
+  • SSL暗号化通信
+  • 99.9%稼働率保証
+end note
+@enduml
+
+@startuml
+' システム構成図（コンポーネント配置図）
+
+package "フロントエンド層" {
+    [Reactアプリケーション] as reactApp
+    [Viteビルドツール] as vite
+    [Axios HTTPクライアント] as axios
+    [Redux状態管理] as redux
+}
+
+package "APIゲートウェイ層" {
+    [Spring Bootコントローラー] as controllers
+    [JWT認証インターセプター] as jwtInterceptor
+    [CORS設定] as corsConfig
+}
+
+package "ビジネスロジック層" {
+    [ユーザーサービス] as userService
+    [商品サービス] as goodsService
+    [比価サービス] as compareService
+    [投稿サービス] as disclosureService
+    [コメントサービス] as commentService
+}
+
+package "データアクセス層" {
+    [MyBatis Plus Mapper] as mappers
+    [Druidコネクションプール] as connectionPool
+    [TiDB Cloud接続] as tidbConnection
+}
+
+package "外部インターフェース" {
+    [楽天APIクライアント] as rakutenClient
+    [Yahoo APIクライアント] as yahooClient
+    [WebSocketサーバー] as websocketServer
+}
+
+' コンポーネント間の依存関係
+reactApp --> vite : ビルド依存
+reactApp --> axios : HTTP通信
+reactApp --> redux : 状態管理
+
+controllers --> jwtInterceptor : 認証チェック
+controllers --> corsConfig : セキュリティ設定
+
+controllers --> userService : ユーザー機能
+controllers --> goodsService : 商品機能
+controllers --> compareService : 比価機能
+controllers --> disclosureService : 投稿機能
+controllers --> commentService : コメント機能
+
+userService --> mappers : データアクセス
+goodsService --> mappers : データアクセス
+disclosureService --> mappers : データアクセス
+commentService --> mappers : データアクセス
+
+mappers --> connectionPool : コネクション管理
+connectionPool --> tidbConnection : データベース接続
+
+goodsService --> rakutenClient : 外部API
+goodsService --> yahooClient : 外部API
+commentService --> websocketServer : リアルタイム通信
+
+note top of reactApp
+  フロントエンド技術スタック:
+  • React 18.x + TypeScript
+  • Vite高速ビルド
+  • レスポンシブデザイン
+end note
+
+note bottom of tidbConnection
+  データベース構成:
+  • TiDB Cloud (AWS Tokyo)
+  • 自動バックアップ
+  • リードレプリカ対応
+end note
+@enduml
+
+@startuml
+' ネットワーク配置図
+
+actor "エンドユーザー" as user
+
+rectangle "インターネット" {
+    [CDN配信ネットワーク] as cdnNetwork
+    [DNSルーティング] as dnsRouting
+}
+
+rectangle "セキュリティ層" {
+    [Cloudflare WAF] as waf
+    [SSL/TLS終端] as sslTermination
+    [DDoSプロテクション] as ddosProtection
+}
+
+rectangle "ロードバランサー層" {
+    [Nginxリバースプロキシ] as loadBalancer
+    [ヘルスチェック] as healthCheck
+}
+
+rectangle "アプリケーション層" {
+    [フロントエンドクラスター] as frontendCluster
+    [バックエンドクラスター] as backendCluster
+}
+
+rectangle "データ層" {
+    [TiDB Cloudマスター] as masterDb
+    [TiDB Cloudスレーブ] as slaveDb
+    [Redisキャッシュ] as redisCache
+}
+
+rectangle "モニタリング層" {
+    [Prometheus監視] as prometheus
+    [Grafanaダッシュボード] as grafana
+    [ログ収集] as logCollection
+}
+
+' ネットワークフロー
+user --> cdnNetwork : コンテンツリクエスト
+cdnNetwork --> dnsRouting : ドメイン解決
+dnsRouting --> waf : セキュリティチェック
+waf --> sslTermination : 暗号化解除
+sslTermination --> ddosProtection : 攻撃検知
+ddosProtection --> loadBalancer : 負荷分散
+
+loadBalancer --> healthCheck : サービス状態確認
+healthCheck --> frontendCluster : 静的コンテンツ
+healthCheck --> backendCluster : APIリクエスト
+
+backendCluster --> masterDb : 書き込み操作
+backendCluster --> slaveDb : 読み取り操作
+backendCluster --> redisCache : キャッシュアクセス
+
+prometheus --> backendCluster : メトリクス収集
+prometheus --> frontendCluster : パフォーマンス監視
+grafana --> prometheus : ダッシュボード表示
+logCollection --> backendCluster : ログ収集
+
+note right of cdnNetwork
+  CDN構成:
+  • グローバルエッジネットワーク
+  • 静的アセットキャッシュ
+  • 地理的位置最適化
+end note
+
+note left of masterDb
+  データベース冗長化:
+  • マスタースレーブ構成
+  • 自動フェイルオーバー
+  • 地域間レプリケーション
+end note
+@enduml
+
+@startuml
+' インフラストラクチャ配置図
+
+folder "ソースコード管理" {
+    [GitHubリポジトリ] as github
+    [CI/CDパイプライン] as cicdPipeline
+}
+
+folder "コンテナ化" {
+    [Dockerイメージ] as dockerImages
+    [コンテナレジストリ] as containerRegistry
+}
+
+folder "クラウドインフラ" {
+    [Renderデプロイメント] as renderDeployment
+    [自動スケーリング] as autoScaling
+    [リソースモニタリング] as resourceMonitoring
+}
+
+folder "データベース管理" {
+    [TiDB Cloudクラスター] as tidbCluster
+    [バックアップポリシー] as backupPolicy
+    [パフォーマンスチューニング] as performanceTuning
+}
+
+folder "開発ツール" {
+    [ローカル開発環境] as localDev
+    [テスト自動化] as testAutomation
+    [デバッグツール] as debugTools
+}
+
+' ワークフロー
+github --> cicdPipeline : コードプッシュ
+cicdPipeline --> dockerImages : ビルド実行
+dockerImages --> containerRegistry : イメージ保存
+containerRegistry --> renderDeployment : デプロイ実行
+
+renderDeployment --> autoScaling : リソース調整
+renderDeployment --> resourceMonitoring : パフォーマンス監視
+
+tidbCluster --> backupPolicy : 定期バックアップ
+tidbCluster --> performanceTuning : 最適化実施
+
+localDev --> github : コードコミット
+testAutomation --> cicdPipeline : テスト実行
+debugTools --> localDev : デバッグ支援
+
+note top of github
+  開発ワークフロー:
+  • Gitバージョン管理
+  • プルリクエストレビュー
+  • 自動テスト実行
+end note
+
+note bottom of tidbCluster
+  データベース運用:
+  • 24時間監視体制
+  • 自動メンテナンス
+  • 災害復旧計画
+end note
+@enduml

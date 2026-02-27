@@ -1,52 +1,77 @@
+// ================================================
+// 🏠 首页组件 - 主要功能页面
+// ================================================
+
+// 📦 导入必要的React核心库
 import React, { useState, useEffect } from 'react';
+// 🔄 导入路由相关组件
 import { Link, useNavigate } from 'react-router-dom';
+// 🎨 导入页面样式文件
 import './Home.css';
+// 🔧 导入API服务模块
 import { goodsApi } from '../services/api';
 
+// ================================================
+// 📊 商品数据接口定义
+// ================================================
 interface Product {
-  id: number;
-  name: string;
-  price: number;
-  imageUrl: string;
-  platform: string;
-  originalPrice?: number;
-  link?: string;
-  mallType?: number;
+  id: number;           // 商品唯一标识
+  name: string;         // 商品名称
+  price: number;        // 商品价格
+  imageUrl: string;     // 商品图片URL
+  platform: string;     // 平台名称
+  originalPrice?: number; // 原始价格（可选）
+  link?: string;        // 商品链接（可选）
+  mallType?: number;    // 商城类型（可选）
 }
 
+// ================================================
+// 🏠 首页主组件
+// ================================================
 const Home: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  // 📦 状态管理
+  const [products, setProducts] = useState<Product[]>([]);    // 商品列表状态
+  const [loading, setLoading] = useState(true);              // 加载状态
+  const [searchQuery, setSearchQuery] = useState('');         // 搜索关键词状态
 
+  // 🧭 路由导航钩子
   const navigate = useNavigate();
 
-  // Categories (Kakaku style list)
+  // ================================================
+  // 📋 分类导航数据 - Kakaku风格分类列表
+  // 对应页面左侧边栏的分类导航区域
+  // ================================================
   const categories = [
-    { key: 'smartphone', name: 'Smartphones / SIM', query: 'スマートフォン' },
-    { key: 'laptop', name: 'PCs / Tablets', query: 'パソコン' },
-    { key: 'camera', name: 'Cameras', query: 'カメラ' },
-    { key: 'appliance', name: 'Home Appliances', query: '家電' },
-    { key: 'audio', name: 'Audio / Headphones', query: 'イヤホン' },
-    { key: 'fashion', name: 'Fashion / Watches', query: 'ファッション' },
-    { key: 'beauty', name: 'Beauty / Health', query: '美容' },
-    { key: 'game', name: 'Games / Toys', query: 'ゲーム' },
-    { key: 'outdoor', name: 'Sports / Outdoor', query: 'スポーツ' },
-    { key: 'car', name: 'Cars / Bikes', query: '車' }
+    { key: 'smartphone', name: 'Smartphones / SIM', query: 'スマートフォン' },     // 智能手机分类
+    { key: 'laptop', name: 'PCs / Tablets', query: 'パソコン' },                   // 电脑平板分类
+    { key: 'camera', name: 'Cameras', query: 'カメラ' },                           // 相机分类
+    { key: 'appliance', name: 'Home Appliances', query: '家電' },                  // 家电分类
+    { key: 'audio', name: 'Audio / Headphones', query: 'イヤホン' },               // 音频耳机分类
+    { key: 'fashion', name: 'Fashion / Watches', query: 'ファッション' },          // 时尚手表分类
+    { key: 'beauty', name: 'Beauty / Health', query: '美容' },                     // 美容健康分类
+    { key: 'game', name: 'Games / Toys', query: 'ゲーム' },                        // 游戏玩具分类
+    { key: 'outdoor', name: 'Sports / Outdoor', query: 'スポーツ' },               // 运动户外分类
+    { key: 'car', name: 'Cars / Bikes', query: '車' }                              // 汽车摩托分类
   ];
 
-
-
+  // ================================================
+  // 🔄 组件挂载时加载推荐商品
+  // 页面初始化时自动获取热门商品数据
+  // ================================================
   useEffect(() => {
     fetchRecommendedProducts();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // ================================================
+  // 📦 获取推荐商品数据的核心方法
+  // 对应页面中部的人气商品排行榜区域
+  // ================================================
   const fetchRecommendedProducts = async () => {
     setLoading(true);
     const collected: Product[] = [];
     try {
-      // 優先的に実際のプラットフォームデータを使用：人気キーワードに対して価格比較検索を実行し、最安値商品を集計
+      // 🎯 优先使用实际平台数据：对热门关键词执行价格比较搜索，汇总最低价商品
       const querySeeds = ['iPhone 15', 'MacBook Air', 'Nintendo Switch', 'Sony WH-1000XM5', 'iPad Air'];
 
       for (const q of querySeeds) {
@@ -138,27 +163,42 @@ const Home: React.FC = () => {
     }
   };
 
+  // ================================================
+  // 🔍 搜索处理函数
+  // 对应页面顶部の検索欄機能
+  // ================================================
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
+      // 跳转到比价ページ并传递検索キーワード
       navigate(`/compare?query=${encodeURIComponent(searchQuery)}`);
     }
   };
 
+  // ================================================
+  // 🏪 平台名称変換関数
+  // 数値型のマールタイプを読みやすいプラットフォーム名に変換
+  // ================================================
   const getPlatformName = (mallType: number) => {
     switch (mallType) {
-      case 10: return '楽天市場';
-      case 20: return 'Yahoo!ショッピング';
-      default: return 'その他';
+      case 10: return '楽天市場';        // 乐天市场
+      case 20: return 'Yahoo!ショッピング'; // Yahoo购物
+      default: return 'その他';          // 其他平台
     }
   };
   
 
 
+  // ================================================
+  // 🎨 ページレンダリング部分
+  // ================================================
   return (
     <div className="home">
       <div className="home-container">
-        {/* Left Sidebar: Categories */}
+        {/* ================================================
+           📋 左側サイドバー領域 - 分類ナビゲーション
+           対応ページ左側の垂直分類メニュー
+           ================================================ */}
         <aside className="home-sidebar">
           <div className="sidebar-box">
             <h3 className="sidebar-header">カテゴリから探す</h3>
@@ -179,9 +219,14 @@ const Home: React.FC = () => {
 
         </aside>
 
-        {/* Main Content */}
+        {/* ================================================
+           📱 メインコンテンツ領域
+           ================================================ */}
         <main className="home-main">
-          {/* Search Bar */}
+          {/* ================================================
+             🔍 検索バー領域
+             対応ページトップの水平検索ボックス
+             ================================================ */}
           <div className="home-search-section">
             <form onSubmit={handleSearch} style={{ display: 'flex', width: '100%', gap: '10px' }}>
               <input
@@ -197,7 +242,10 @@ const Home: React.FC = () => {
 
 
 
-          {/* Ranking / Featured List */}
+          {/* ================================================
+             🏆 人気商品ランキング領域
+             対応ページ中部の商品ランキングリスト
+             ================================================ */}
           <div style={{ marginTop: '20px' }}>
             <div className="section-header">
               <h3 className="section-title">人気商品ランキング</h3>
@@ -205,11 +253,16 @@ const Home: React.FC = () => {
 
             <div className="ranking-list">
               {loading ? (
+                // ローディング状態表示
                 <div style={{ padding: '20px', textAlign: 'center', color: '#666' }}>ランキング読み込み中...</div>
               ) : (
+                // 商品リストレンダリング
                 products.map((product, index) => (
                   <div key={product.id || index} className="ranking-row">
+                    {/* 順位番号 */}
                     <div className={`rank-num ${index < 3 ? 'top-3' : ''}`}>{index + 1}</div>
+                    
+                    {/* 商品画像 */}
                     <div className="rank-img">
                       <img
                         src={product.imageUrl || 'https://placehold.co/80x80'}
@@ -217,7 +270,10 @@ const Home: React.FC = () => {
                         onError={(e) => (e.target as HTMLImageElement).src = 'https://placehold.co/80x80?text=NoImg'}
                       />
                     </div>
+                    
+                    {/* 商品情報 */}
                     <div className="rank-info">
+                      {/* 商品名リンク */}
                       {product.link ? (
                         <a
                           href={product.link}
@@ -232,11 +288,15 @@ const Home: React.FC = () => {
                           {product.name}
                         </Link>
                       )}
+                      
+                      {/* プラットフォームタグ */}
                       <div className="rank-meta">
                         <span className={`mall-tag mall-${product.mallType || 10}`}>
                           {getPlatformName(product.mallType || 10)}
                         </span>
                       </div>
+                      
+                      {/* 商品価格 */}
                       <div className="rank-price">
                         ¥{product.price.toLocaleString()}
                       </div>

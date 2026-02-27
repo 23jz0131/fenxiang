@@ -1,0 +1,385 @@
+@startuml
+' 极爱奶茶电商比价系统架构图 (PlantUML版本)
+
+' 系统整体架构图
+package "前端层" {
+    [React应用] as frontend #lightblue
+    [Vite构建工具] as vite
+    [Axios客户端] as axios
+}
+
+package "网关层" {
+    [Spring Boot API] as gateway #lightgreen
+    [JWT认证拦截器] as jwt
+    [权限验证] as auth
+}
+
+package "业务服务层" {
+    [用户服务] as userService
+    [商品服务] as goodsService
+    [比价服务] as compareService
+    [投稿服务] as disclosureService
+    [评论服务] as commentService
+    [通知服务] as notificationService
+}
+
+package "数据访问层" {
+    [MyBatis Plus ORM] as mybatis
+    [Druid连接池] as druid
+    [TiDB Cloud数据库] as database #lightyellow
+}
+
+package "第三方集成" {
+    [乐天市场API] as rakuten
+    [Yahoo购物API] as yahoo
+    [Knife4j文档] as swagger
+}
+
+package "实时通信" {
+    [WebSocket服务] as websocket
+}
+
+' 连接关系
+frontend --> gateway : HTTP请求
+gateway --> jwt : Token验证
+gateway --> auth : 权限检查
+gateway --> userService : 用户相关
+gateway --> goodsService : 商品相关
+gateway --> compareService : 比价相关
+gateway --> disclosureService : 投稿相关
+gateway --> commentService : 评论相关
+gateway --> notificationService : 通知相关
+
+userService --> mybatis : 数据访问
+goodsService --> mybatis : 数据访问
+disclosureService --> mybatis : 数据访问
+commentService --> mybatis : 数据访问
+notificationService --> mybatis : 数据访问
+
+mybatis --> druid : 连接管理
+druid --> database : 数据库连接
+
+gateway --> rakuten : API调用
+gateway --> yahoo : API调用
+gateway --> swagger : 文档生成
+gateway --> websocket : 实时通信
+
+@enduml
+
+@startuml
+' 数据库ER图
+entity "用户表(USER)" as USER {
+    * ID : BIGINT <<PK>>
+    --
+    NAME : VARCHAR
+    PASSWORD : VARCHAR
+    NICKNAME : VARCHAR
+    OPENID : VARCHAR
+    PHONE : VARCHAR
+    create_time : TIMESTAMP
+    UPDATE_TIME : TIMESTAMP
+}
+
+entity "商品表(GOODS)" as GOODS {
+    * GOODS_ID : BIGINT <<PK>>
+    --
+    GOODS_NAME : VARCHAR
+    GOODS_PRICE : DOUBLE
+    GOODS_LINK : VARCHAR
+    IMG_URL : VARCHAR
+    MALL_TYPE : INTEGER
+    AUTHOR : BIGINT <<FK>>
+    CREATE_TIME : TIMESTAMP
+    UPDATE_TIME : TIMESTAMP
+}
+
+entity "投稿表(DISCLOSURE)" as DISCLOSURE {
+    * DISCLOSURE_ID : BIGINT <<PK>>
+    --
+    GOODS_ID : BIGINT <<FK>>
+    AUTHOR : BIGINT <<FK>>
+    TITLE : VARCHAR
+    CONTENT : TEXT
+    DISCLOSURE_PRICE : DECIMAL
+    IMG_URL : TEXT
+    LINK : VARCHAR
+    STATUS : INTEGER
+    CREATE_TIME : TIMESTAMP
+}
+
+entity "评论表(COMMENT)" as COMMENT {
+    * ID : BIGINT <<PK>>
+    --
+    DISCLOSURE_ID : BIGINT <<FK>>
+    AUTHOR : BIGINT <<FK>>
+    PARENT_ID : BIGINT
+    CONTENT : TEXT
+    STATUS : INTEGER
+    CREATE_TIME : TIMESTAMP
+}
+
+entity "通知表(NOTIFICATION)" as NOTIFICATION {
+    * ID : BIGINT <<PK>>
+    --
+    USER_ID : BIGINT <<FK>>
+    TITLE : VARCHAR
+    CONTENT : TEXT
+    IS_READ : INTEGER
+    CREATE_TIME : TIMESTAMP
+}
+
+' 表关系
+USER ||--o{ DISCLOSURE : 发布
+USER ||--o{ COMMENT : 发表
+USER ||--o{ NOTIFICATION : 接收
+DISCLOSURE ||--o{ COMMENT : 包含
+GOODS ||--o{ DISCLOSURE : 关联
+@enduml
+
+@startuml
+' 技术栈架构图
+package "前端技术栈" {
+    [React 18.x] as react
+    [TypeScript] as typescript
+    [Vite] as frontendBuild
+    [Axios] as httpClient
+}
+
+package "后端技术栈" {
+    [Spring Boot 2.3.x] as springboot
+    [MyBatis Plus 3.5.x] as mybatisplus
+    [Druid 1.2.x] as druiddb
+    [MySQL Connector 8.0.x] as mysqlconn
+}
+
+package "安全认证" {
+    [JWT Token] as jwtsecurity
+    [BCrypt加密] as bcrypt
+    [Spring Security Crypto] as securitycrypto
+}
+
+package "第三方集成" {
+    [乐天API] as externalRakuten
+    [Yahoo API] as externalYahoo
+    [Knife4j Swagger] as apidoc
+}
+
+package "部署环境" {
+    [TiDB Cloud] as clouddb
+    [Docker] as container
+    [Render] as cloudplatform
+}
+
+react --> typescript : 类型支持
+react --> frontendBuild : 构建工具
+react --> httpClient : HTTP通信
+
+springboot --> mybatisplus : ORM框架
+springboot --> druiddb : 连接池
+springboot --> mysqlconn : 数据库驱动
+
+springboot --> jwtsecurity : 认证机制
+springboot --> bcrypt : 密码加密
+securitycrypto --> bcrypt : 加密支持
+
+springboot --> externalRakuten : API集成
+springboot --> externalYahoo : API集成
+springboot --> apidoc : API文档
+
+clouddb --> springboot : 数据存储
+container --> springboot : 容器化部署
+cloudplatform --> container : 云平台部署
+@enduml
+
+@startuml
+' 网络拓扑图
+actor "用户" as user
+rectangle "公网访问" {
+    [Nginx反向代理] as nginx
+    [SSL证书] as ssl
+}
+
+rectangle "应用层" {
+    [前端应用 Port 3000] as frontendApp
+    [后端API Port 9090] as backendApi
+}
+
+rectangle "数据层" {
+    [TiDB Cloud Tokyo] as tidbCloud
+}
+
+rectangle "第三方服务" {
+    [乐天API] as rakutenApi
+    [Yahoo API] as yahooApi
+}
+
+rectangle "监控系统" {
+    [监控告警] as monitoring
+}
+
+user --> nginx : HTTPS请求
+nginx --> ssl : SSL终止
+nginx --> frontendApp : 静态资源
+nginx --> backendApi : API请求
+backendApi --> tidbCloud : 数据库操作
+backendApi --> rakutenApi : 商品查询
+backendApi --> yahooApi : 商品查询
+monitoring --> backendApi : 性能监控
+monitoring --> frontendApp : 前端监控
+monitoring --> tidbCloud : 数据库监控
+@enduml
+
+@startuml
+' 功能模块图
+package "用户功能" {
+    [用户注册/登录] as userAuth
+    [个人信息管理] as userProfile
+    [商品搜索] as goodsSearch
+    [价格比较] as priceCompare
+}
+
+package "社区功能" {
+    [商品投稿] as goodsPost
+    [评论互动] as communityComment
+    [通知系统] as notificationSystem
+    [点赞收藏] as likeCollect
+}
+
+package "管理功能" {
+    [投稿审核] as postReview
+    [用户管理] as userManagement
+    [数据统计] as dataAnalytics
+}
+
+package "系统功能" {
+    [API文档] as apiDocs
+    [日志管理] as logManagement
+    [配置管理] as configManagement
+    [健康检查] as healthCheck
+}
+
+userAuth --> userProfile : 用户信息
+goodsSearch --> priceCompare : 比价分析
+goodsPost --> communityComment : 社区互动
+postReview --> userManagement : 管理操作
+apiDocs --> healthCheck : 系统监控
+@enduml
+
+@startuml
+' 数据流向图
+actor "客户端" as client
+participant "前端应用" as frontend
+participant "API网关" as gateway
+participant "业务服务" as service
+participant "数据库" as database
+participant "第三方API" as externalApi
+
+client -> frontend : 用户操作
+frontend -> gateway : HTTP请求
+gateway -> service : 业务处理
+service -> database : 数据持久化
+service -> externalApi : API调用
+externalApi --> service : 返回数据
+database --> service : 查询结果
+service --> gateway : 处理结果
+gateway --> frontend : API响应
+frontend --> client : 页面更新
+@enduml
+
+@startuml
+' 安全架构图
+package "安全防护层" {
+    [JWT Token验证] as jwtVerify
+    [CORS跨域控制] as corsControl
+    [SQL注入防护] as sqlInjection
+    [XSS攻击防护] as xssProtection
+    [CSRF防护] as csrfProtection
+}
+
+package "数据安全" {
+    [密码BCrypt加密] as passwordEncrypt
+    [敏感信息脱敏] as dataMasking
+    [数据传输加密] as transportEncrypt
+    [访问日志审计] as accessAudit
+}
+
+package "API安全" {
+    [接口限流] as rateLimiting
+    [权限分级控制] as permissionControl
+    [API签名验证] as apiSignature
+    [请求频率限制] as requestThrottling
+}
+
+jwtVerify --> corsControl : 请求验证
+sqlInjection --> xssProtection : 输入过滤
+passwordEncrypt --> dataMasking : 数据保护
+rateLimiting --> permissionControl : 访问控制
+@enduml
+
+@startuml
+' 性能优化图
+package "数据库优化" {
+    [索引优化] as indexOptimization
+    [查询优化] as queryOptimization
+    [连接池配置] as connectionPool
+}
+
+package "缓存策略" {
+    [Redis缓存] as redisCache
+    [本地缓存] as localCache
+    [CDN加速] as cdnAcceleration
+}
+
+package "前端优化" {
+    [代码分割] as codeSplitting
+    [懒加载] as lazyLoading
+    [图片压缩] as imageCompression
+}
+
+package "网络优化" {
+    [HTTP/2] as http2
+    [Gzip压缩] as gzipCompression
+    [资源合并] as resourceMerge
+}
+
+indexOptimization --> queryOptimization : 查询效率
+redisCache --> localCache : 缓存层次
+codeSplitting --> lazyLoading : 加载优化
+http2 --> gzipCompression : 传输优化
+@enduml
+
+@startuml
+' 部署架构图
+package "开发环境" {
+    [本地Docker] as devDocker
+    [IntelliJ IDEA] as ide
+    [Node.js开发服务器] as devServer
+}
+
+package "测试环境" {
+    [Test TiDB实例] as testDatabase
+    [Jenkins CI/CD] as ciCd
+    [自动化测试] as autoTest
+}
+
+package "生产环境" {
+    [Render云平台] as productionPlatform
+    [TiDB Cloud正式库] as prodDatabase
+    [域名解析配置] as dnsConfig
+    [SSL证书部署] as sslDeploy
+    [监控告警系统] as prodMonitoring
+}
+
+package "备份策略" {
+    [数据库定期备份] as dbBackup
+    [代码版本控制] as versionControl
+    [配置文件管理] as configManage
+}
+
+devDocker --> ide : 开发工具
+ciCd --> autoTest : 持续集成
+productionPlatform --> prodDatabase : 生产部署
+dnsConfig --> sslDeploy : 域名配置
+prodMonitoring --> productionPlatform : 系统监控
+dbBackup --> versionControl : 数据保护
+@enduml

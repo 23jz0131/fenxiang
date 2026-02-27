@@ -1,978 +1,1179 @@
+/* ================================================
+   💰 价格比较页面样式表
+   ================================================ */
+
+/* ================================================
+   📱 主页面布局
+   ================================================ */
 .compare-page {
-  padding: 0;
-  max-width: 100%;
-  margin: 0;
-  min-height: 100vh;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: var(--text-primary);
+  padding: 0;                           /* 无内边距 */
+  max-width: 100%;                      /* 最大宽度100% */
+  margin: 0;                            /* 无外边距 */
+  min-height: 100vh;                    /* 最小高度视口100% */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; /* 字体指定 */
+  color: var(--text-primary);           /* 文本颜色 */
 }
 
+/* ================================================
+   🔍 検索セクション
+   ================================================ */
 .search-section {
-  padding: 32px 24px;
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--glass-border);
-  text-align: center;
-  margin-bottom: 32px;
-  box-shadow: var(--glass-shadow);
+  padding: 32px 24px;                   /* 内边距 */
+  background: var(--card-bg);           /* 背景色 */
+  backdrop-filter: blur(12px);          /* 背景模糊 */
+  border-bottom: 1px solid var(--glass-border); /* 下划线 */
+  text-align: center;                   /* 居中对齐 */
+  margin-bottom: 32px;                  /* 下外边距 */
+  box-shadow: var(--glass-shadow);      /* 阴影 */
 }
 
+/* 搜索区域标题 */
 .search-section h1 {
-  color: var(--text-primary);
-  margin-bottom: 24px;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);           /* 文本颜色 */
+  margin-bottom: 24px;                  /* 下外边距 */
+  font-size: 28px;                      /* 字体大小 */
+  font-weight: 800;                     /* 粗体 */
+  letter-spacing: -0.5px;               /* 字符间距 */
+  background: var(--accent-gradient);   /* 渐变背景 */
+  -webkit-background-clip: text;        /* 文本渐变 */
+  -webkit-text-fill-color: transparent; /* 透明文本 */
 }
 
+/* ================================================
+   🔎 搜索表单
+   ================================================ */
 .search-form {
-  display: flex;
-  max-width: 90vw;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  border: 1px solid rgba(0,0,0,0.05);
-  overflow: hidden;
-  transition: var(--transition);
-  width: 100%;
-  box-sizing: border-box;
+  display: flex;                        /* 弹性盒子 */
+  max-width: 90vw;                      /* 最大宽度90vw */
+  margin: 0 auto;                       /* 居中对齐 */
+  background: #fff;                     /* 白色背景 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* 阴影 */
+  border: 1px solid rgba(0,0,0,0.05);   /* 边框 */
+  overflow: hidden;                     /* 隐藏溢出 */
+  transition: var(--transition);        /* 过渡动画 */
+  width: 100%;                          /* 宽度100% */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 搜索表单获得焦点时 */
 .search-form:focus-within {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);          /* 向上移动2px */
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15); /* 强烈阴影 */
+  border-color: rgba(99, 102, 241, 0.3); /* 边框颜色变更 */
 }
 
+/* 搜索输入字段 */
 .search-input {
-  flex: 1;
-  padding: clamp(0.8rem, 1.2vw, 1rem) clamp(1rem, 1.5vw, 1.5rem);
-  border: none;
-  font-size: clamp(0.9rem, 1.2vw, 1rem);
-  outline: none;
-  color: var(--text-primary);
-  min-width: 0;
-  box-sizing: border-box;
+  flex: 1;                              /* 可伸缩 */
+  padding: clamp(0.8rem, 1.2vw, 1rem) clamp(1rem, 1.5vw, 1.5rem); /* 内边距（响应式） */
+  border: none;                         /* 无边框 */
+  font-size: clamp(0.9rem, 1.2vw, 1rem); /* 字体大小（响应式） */
+  outline: none;                        /* 无轮廓 */
+  color: var(--text-primary);           /* 文本颜色 */
+  min-width: 0;                         /* 最小宽度0 */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 搜索按钮 */
 .search-button {
-  padding: 0 clamp(1.5rem, 2.5vw, 2rem);
-  background: var(--accent-gradient);
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  font-size: clamp(0.9rem, 1.2vw, 1rem);
-  font-weight: 600;
-  transition: var(--transition);
-  min-width: fit-content;
-  box-sizing: border-box;
+  padding: 0 clamp(1.5rem, 2.5vw, 2rem); /* 横向内边距（响应式） */
+  background: var(--accent-gradient);   /* 渐变背景 */
+  color: #fff;                          /* 白色文字 */
+  border: none;                         /* 无边框 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: clamp(0.9rem, 1.2vw, 1rem); /* 字体大小（响应式） */
+  font-weight: 600;                     /* 粗体 */
+  transition: var(--transition);        /* 过渡动画 */
+  min-width: fit-content;               /* 适应最小宽度 */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 搜索按钮悬停时 */
 .search-button:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.1);              /* 亮度调整 */
 }
 
+/* ================================================
+   📦 比較コンテナ
+   ================================================ */
 .compare-container {
-  display: flex;
-  max-width: 90vw;
-  margin: 0 auto clamp(2rem, 4vh, 2.5rem);
-  gap: clamp(1.5rem, 2.5vw, 2rem);
-  align-items: flex-start;
-  padding: 0 clamp(1rem, 2vw, 1.5rem);
-  animation: fadeIn 0.5s ease-out;
-  width: 100%;
-  box-sizing: border-box;
+  display: flex;                        /* 弹性盒子 */
+  max-width: 90vw;                      /* 最大宽度90vw */
+  margin: 0 auto clamp(2rem, 4vh, 2.5rem); /* 外边距（响应式） */
+  gap: clamp(1.5rem, 2.5vw, 2rem);      /* 间隔（响应式） */
+  align-items: flex-start;              /* 项目顶部对齐 */
+  padding: 0 clamp(1rem, 2vw, 1.5rem);  /* 内边距（响应式） */
+  animation: fadeIn 0.5s ease-out;      /* 淡入动画 */
+  width: 100%;                          /* 宽度100% */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 淡入动画 */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { 
+    opacity: 0;                         /* 透明度0 */
+    transform: translateY(20px);        /* 向下移动20px */
+  }
+  to { 
+    opacity: 1;                         /* 透明度1 */
+    transform: translateY(0);           /* 原始位置 */
+  }
 }
 
-/* Sidebar Styling */
+/* ================================================
+   📋 侧边栏部分
+   ================================================ */
+/* 整个侧边栏 */
 .sidebar {
-  width: clamp(15rem, 20vw, 20rem);
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.75rem, 1.2vw, 1rem);
-  min-width: 0;
-  box-sizing: border-box;
+  width: clamp(15rem, 20vw, 20rem);     /* 宽度（响应式） */
+  flex-shrink: 0;                       /* 縮小しない */
+  display: flex;                        /* 弹性盒子 */
+  flex-direction: column;               /* 縦方向配置 */
+  gap: clamp(0.75rem, 1.2vw, 1rem);     /* 间隔（响应式） */
+  min-width: 0;                         /* 最小宽度0 */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 侧边栏部分 */
 .sidebar-section {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--glass-shadow);
-  transition: var(--transition);
+  background: var(--card-bg);           /* 背景色 */
+  backdrop-filter: blur(12px);          /* 背景模糊 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  overflow: hidden;                     /* 隐藏溢出 */
+  box-shadow: var(--glass-shadow);      /* 阴影 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 侧边栏部分悬停时 */
 .sidebar-section:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transform: translateY(-2px);          /* 向上移动2px */
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08); /* 强烈阴影 */
 }
 
+/* 侧边栏标题 */
 .sidebar-title {
-  background: rgba(99, 102, 241, 0.05);
-  padding: 12px 16px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-primary);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  background: rgba(99, 102, 241, 0.05); /* 半透明背景 */
+  padding: 12px 16px;                   /* 内边距 */
+  margin: 0;                            /* 外边距0 */
+  font-size: 14px;                      /* 字体大小 */
+  font-weight: 700;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  border-bottom: 1px solid rgba(0,0,0,0.05); /* 下划线 */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  gap: 8px;                             /* 间隔 */
 }
 
+/* 标题强调条 */
 .sidebar-title::before {
-  content: '';
-  width: 4px;
-  height: 14px;
-  background: var(--accent-color);
-  border-radius: 2px;
+  content: '';                          /* 无内容 */
+  width: 4px;                           /* 宽度4px */
+  height: 14px;                         /* 高さ14px */
+  background: var(--accent-color);      /* 背景色 */
+  border-radius: 2px;                   /* 圆角 */
 }
 
-/* Category & Filter Trees */
+/* ================================================
+   📁 分类和筛选树
+   ================================================ */
+/* 分类树和筛选选项 */
 .category-tree, .filter-options {
-  list-style: none;
-  padding: 8px 0;
-  margin: 0;
+  list-style: none;                     /* 无列表样式 */
+  padding: 8px 0;                       /* 纵向内边距 */
+  margin: 0;                            /* 外边距0 */
 }
 
+/* 分类项目 */
 .category-item {
-  border-bottom: 1px solid rgba(0,0,0,0.03);
+  border-bottom: 1px solid rgba(0,0,0,0.03); /* 细下划线 */
 }
 
+/* 分类标签 */
 .category-label {
-  padding: 10px 16px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-primary);
-  transition: var(--transition);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 10px 16px;                   /* 内边距 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 14px;                      /* 字体大小 */
+  font-weight: 500;                     /* 中粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  transition: var(--transition);        /* 过渡动画 */
+  display: flex;                        /* 弹性盒子 */
+  justify-content: space-between;       /* 两端对齐 */
+  align-items: center;                  /* 居中对齐 */
 }
 
+/* 分类标签悬停时 */
 .category-label:hover {
-  background: rgba(99, 102, 241, 0.05);
-  color: var(--accent-color);
-  padding-left: 20px;
+  background: rgba(99, 102, 241, 0.05); /* 背景色 */
+  color: var(--accent-color);           /* 文本颜色变更 */
+  padding-left: 20px;                   /* 左内边距增加 */
 }
 
+/* 活动分类项目 */
 .category-item.active > .category-label {
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--accent-color);
-  font-weight: 600;
-  border-left: 3px solid var(--accent-color);
+  background: rgba(99, 102, 241, 0.1);  /* 背景色 */
+  color: var(--accent-color);           /* 文本颜色 */
+  font-weight: 600;                     /* 粗体 */
+  border-left: 3px solid var(--accent-color); /* 左边框 */
 }
 
+/* 分类子项目 */
 .category-subitem {
-  padding: 8px 16px 8px 32px;
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--text-secondary);
-  transition: var(--transition);
-  display: block;
+  padding: 8px 16px 8px 32px;           /* 内边距（左缩进） */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 13px;                      /* 字体大小 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  transition: var(--transition);        /* 过渡动画 */
+  display: block;                       /* 块级显示 */
 }
 
+/* 子项目悬停时 */
 .category-subitem:hover {
-  color: var(--accent-color);
-  background: rgba(0,0,0,0.02);
-  padding-left: 36px;
+  color: var(--accent-color);           /* 文本颜色变更 */
+  background: rgba(0,0,0,0.02);         /* 背景色 */
+  padding-left: 36px;                   /* 左内边距增加 */
 }
 
+/* 活动子项目 */
 .category-subitem.active {
-  color: var(--accent-color);
-  font-weight: 600;
-  background: rgba(99, 102, 241, 0.05);
+  color: var(--accent-color);           /* 文本颜色 */
+  font-weight: 600;                     /* 粗体 */
+  background: rgba(99, 102, 241, 0.05); /* 背景色 */
 }
 
-/* Filter Groups */
+/* ================================================
+   🎛️ 筛选组
+   ================================================ */
+/* 筛选组 */
 .filter-group {
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 12px 16px;                   /* 内边距 */
+  border-bottom: 1px solid rgba(0,0,0,0.03); /* 细下划线 */
 }
 
-.filter-group h4 {
-  margin: 0;
-  padding: 10px 16px;
-  background: rgba(0,0,0,0.02);
-  font-size: 13px;
-  color: var(--text-secondary);
-  font-weight: 600;
+/* 筛选标题 */
+.filter-title {
+  font-size: 13px;                      /* 字体大小 */
+  font-weight: 600;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  margin-bottom: 8px;                   /* 下外边距 */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  gap: 6px;                             /* 间隔 */
 }
 
+/* 筛选项目 */
+.filter-item {
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  margin-bottom: 8px;                   /* 下外边距 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 13px;                      /* 字体大小 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  transition: var(--transition);        /* 过渡动画 */
+  padding: 4px 8px;                     /* 内边距 */
+  border-radius: 6px;                   /* 小圆角 */
+}
+
+/* 筛选项目悬停时 */
+.filter-item:hover {
+  background: rgba(0,0,0,0.03);         /* 背景色 */
+  color: var(--text-primary);           /* 文本颜色 */
+}
+
+/* 复选框 */
+.filter-checkbox {
+  margin-right: 8px;                    /* 右外边距 */
+  width: 16px;                          /* 宽度16px */
+  height: 16px;                         /* 高度16px */
+  accent-color: var(--accent-color);    /* 强调色 */
+}
+
+/* 活动筛选 */
+.filter-item.active {
+  background: rgba(99, 102, 241, 0.1);  /* 背景色 */
+  color: var(--accent-color);           /* 文本颜色 */
+  font-weight: 500;                     /* 中粗体 */
+}
+
+/* 筛选选项标签 */
 .filter-options label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  padding: 8px 16px;
-  font-size: 13px;
-  color: var(--text-primary);
-  transition: var(--transition);
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  gap: 10px;                            /* 间隔 */
+  cursor: pointer;                      /* 鼠标指针 */
+  padding: 8px 16px;                    /* 内边距 */
+  font-size: 13px;                      /* 字体大小 */
+  color: var(--text-primary);           /* 文本颜色 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 筛选选项标签悬停时 */
 .filter-options label:hover {
-  background: rgba(0,0,0,0.02);
+  background: rgba(0,0,0,0.02);         /* 背景色 */
 }
 
+/* 价格范围输入 */
 .price-range-inputs {
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  padding: 12px 16px;                   /* 内边距 */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  gap: 8px;                             /* 间隔 */
 }
 
+/* 价格范围输入字段 */
 .price-range-inputs input {
-  width: 70px;
-  padding: 6px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  background: rgba(255,255,255,0.5);
+  width: 70px;                          /* 宽度70px */
+  padding: 6px;                         /* 内边距 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-sm);      /* 小圆角 */
+  font-size: 13px;                      /* 字体大小 */
+  background: rgba(255,255,255,0.5);   /* 半透明背景 */
 }
 
-/* Source Toggle */
+/* ================================================
+   🔄 来源切换
+   ================================================ */
+/* 来源切换部分 */
 .source-toggle-section {
-  padding: 16px;
+  padding: 16px;                        /* 内边距 */
 }
 
+/* 来源切换 */
 .source-toggle {
-  display: flex;
-  background: rgba(0,0,0,0.05);
-  padding: 4px;
-  border-radius: var(--radius-md);
+  display: flex;                        /* 弹性盒子 */
+  background: rgba(0,0,0,0.05);         /* 半透明背景 */
+  padding: 4px;                         /* 内边距 */
+  border-radius: var(--radius-md);      /* 圆角 */
 }
 
+/* 切换按钮 */
 .toggle-btn {
-  flex: 1;
-  border: none;
-  background: transparent;
-  padding: 8px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  border-radius: var(--radius-sm);
-  transition: var(--transition);
+  flex: 1;                              /* 可伸缩 */
+  border: none;                         /* 无边框 */
+  background: transparent;              /* 透明背景 */
+  padding: 8px;                         /* 内边距 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 13px;                      /* 字体大小 */
+  font-weight: 600;                     /* 粗体 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  border-radius: var(--radius-sm);      /* 小圆角 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 活动切换按钮 */
 .toggle-btn.active {
-  background: #fff;
-  color: var(--accent-color);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  background: #fff;                     /* 白色背景 */
+  color: var(--accent-color);           /* 强调色 */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* 阴影 */
 }
 
-/* Main Content */
+/* ================================================
+   📊 主要内容
+   ================================================ */
+/* 主要内容 */
 .main-content {
-  flex: 1;
-  min-width: 0;
+  flex: 1;                              /* 可伸缩 */
+  min-width: 0;                         /* 最小宽度0 */
 }
 
+/* 结果头部 */
 .results-header {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: 16px 24px;
-  margin-bottom: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: var(--glass-shadow);
+  background: var(--card-bg);           /* 背景色 */
+  backdrop-filter: blur(12px);          /* 背景模糊 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  padding: 16px 24px;                   /* 内边距 */
+  margin-bottom: 24px;                  /* 下外边距 */
+  display: flex;                        /* 弹性盒子 */
+  justify-content: space-between;       /* 两端对齐 */
+  align-items: center;                  /* 居中对齐 */
+  box-shadow: var(--glass-shadow);      /* 阴影 */
 }
 
+/* 结果头部标题 */
 .results-header h2 {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0;
-  color: var(--text-primary);
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+  font-size: 18px;                      /* 字体大小 */
+  font-weight: 700;                     /* 粗体 */
+  margin: 0;                            /* 外边距0 */
+  color: var(--text-primary);           /* 文本颜色 */
+  display: flex;                        /* 弹性盒子 */
+  align-items: baseline;                /* 基线对齐 */
+  gap: 12px;                            /* 间隔 */
 }
 
+/* 结果头部标题副文本 */
 .results-header h2 span {
-  font-size: 13px;
-  color: var(--text-secondary);
-  font-weight: 500;
-  background: rgba(0,0,0,0.05);
-  padding: 2px 10px;
-  border-radius: 12px;
+  font-size: 13px;                      /* 字体大小 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  font-weight: 500;                     /* 中粗体 */
+  background: rgba(0,0,0,0.05);         /* 半透明背景 */
+  padding: 2px 10px;                    /* 内边距 */
+  border-radius: 12px;                  /* 圆角 */
 }
 
+/* 排序栏 */
 .sort-bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(0,0,0,0.03);
-  padding: 4px;
-  border-radius: var(--radius-md);
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  gap: 4px;                             /* 间隔 */
+  background: rgba(0,0,0,0.03);         /* 半透明背景 */
+  padding: 4px;                         /* 内边距 */
+  border-radius: var(--radius-md);      /* 圆角 */
 }
 
+/* 排序标签 */
 .sort-tab {
-  background: none;
-  border: none;
-  padding: 6px 16px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  border-radius: var(--radius-sm);
-  transition: var(--transition);
+  background: none;                     /* 无背景色 */
+  border: none;                         /* 无边框 */
+  padding: 6px 16px;                    /* 内边距 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 13px;                      /* 字体大小 */
+  font-weight: 500;                     /* 中粗体 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  border-radius: var(--radius-sm);      /* 小圆角 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 排序标签悬停时 */
 .sort-tab:hover {
-  color: var(--accent-color);
-  background: rgba(255,255,255,0.5);
+  color: var(--accent-color);           /* 强调色 */
+  background: rgba(255,255,255,0.5);   /* 半透明背景 */
 }
 
+/* 活动排序标签 */
 .sort-tab.active {
-  background: #fff;
-  color: var(--accent-color);
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  background: #fff;                     /* 白色背景 */
+  color: var(--accent-color);           /* 强调色 */
+  font-weight: 600;                     /* 粗体 */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* 阴影 */
 }
 
-/* Product List View */
+/* ================================================
+   🛍️ 商品列表视图
+   ================================================ */
+/* 商品列表视图 */
 .product-list-view {
-  background: transparent;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  background: transparent;              /* 透明背景 */
+  border: none;                         /* 无边框 */
+  display: flex;                        /* 弹性盒子 */
+  flex-direction: column;               /* 縦方向配置 */
+  gap: 16px;                            /* 间隔 */
 }
 
+/* 商品行 */
 .product-row {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: clamp(0.8rem, 1.5vw, 1.2rem);
-  display: flex;
-  gap: clamp(0.8rem, 1.5vw, 1.2rem);
-  transition: var(--transition);
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  box-sizing: border-box;
+  background: var(--card-bg);           /* 背景色 */
+  backdrop-filter: blur(12px);          /* 背景模糊 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  padding: clamp(0.8rem, 1.5vw, 1.2rem); /* パディング（レスポンシブ） */
+  display: flex;                        /* 弹性盒子 */
+  gap: clamp(0.8rem, 1.5vw, 1.2rem);    /* 间隔（响应式） */
+  transition: var(--transition);        /* 过渡动画 */
+  position: relative;                   /* 相対位置 */
+  overflow: hidden;                     /* 隐藏溢出 */
+  width: 100%;                          /* 幅100% */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 商品行悬停时 */
 .product-row:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-  border-color: rgba(99, 102, 241, 0.3);
-  z-index: 10;
+  transform: translateY(-4px);          /* 上に4px移動 */
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08); /* 强烈阴影 */
+  border-color: rgba(99, 102, 241, 0.3); /* ボーダー色変更 */
+  z-index: 10;                          /* zインデックス */
 }
 
+/* 商品图片 */
 .p-image {
-  width: clamp(8rem, 12vw, 10rem);
-  height: clamp(8rem, 12vw, 10rem);
-  flex-shrink: 0;
-  margin-right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(0,0,0,0.05);
-  border-radius: var(--radius-md);
-  background: #fff;
-  padding: clamp(0.5rem, 0.8vw, 0.75rem);
-  min-width: 0;
-  min-height: 0;
-  box-sizing: border-box;
+  width: clamp(8rem, 12vw, 10rem);      /* 宽度（响应式） */
+  height: clamp(8rem, 12vw, 10rem);     /* 高さ（レスポンシブ） */
+  flex-shrink: 0;                       /* 縮小しない */
+  margin-right: 0;                      /* 右マージンなし */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  justify-content: center;              /* 居中对齐 */
+  border: 1px solid rgba(0,0,0,0.05);   /* 边框 */
+  border-radius: var(--radius-md);      /* 圆角 */
+  background: #fff;                     /* 白背景 */
+  padding: clamp(0.5rem, 0.8vw, 0.75rem); /* パディング（レスポンシブ） */
+  min-width: 0;                         /* 最小宽度0 */
+  min-height: 0;                        /* 最小高さ0 */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 商品图片图像 */
 .p-image img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  max-width: 100%;                      /* 最大幅100% */
+  max-height: 100%;                     /* 最大高さ100% */
+  object-fit: contain;                  /* 画像フィット */
+  transition: transform 0.3s ease;      /* 过渡动画 */
 }
 
+/* 商品行悬停时的图片 */
 .product-row:hover .p-image img {
-  transform: scale(1.05);
+  transform: scale(1.05);               /* 拡大 */
 }
 
+/* 商品信息 */
 .p-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  flex: 1;                              /* 伸縮可能 */
+  display: flex;                        /* 弹性盒子 */
+  flex-direction: column;               /* 縦方向配置 */
+  justify-content: space-between;       /* 両端揃え */
 }
 
+/* 商品标题 */
 .p-title {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  font-weight: 700;
-  color: var(--text-primary);
-  text-decoration: none;
-  line-height: 1.4;
-  margin-bottom: clamp(0.3rem, 0.5vw, 0.5rem);
-  display: block;
-  transition: var(--transition);
-  word-break: break-word;
-  hyphens: auto;
+  font-size: clamp(1rem, 1.3vw, 1.125rem); /* フォントサイズ（レスポンシブ） */
+  font-weight: 700;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  text-decoration: none;                /* テキストデコレーションなし */
+  line-height: 1.4;                     /* 行間 */
+  margin-bottom: clamp(0.3rem, 0.5vw, 0.5rem); /* 下マージン（レスポンシブ） */
+  display: block;                       /* ブロック表示 */
+  transition: var(--transition);        /* 过渡动画 */
+  word-break: break-word;               /* 単語折り返し */
+  hyphens: auto;                        /* ハイフネーション */
 }
 
+/* 商品标题悬停时 */
 .p-title:hover {
-  color: var(--accent-color);
+  color: var(--accent-color);           /* アクセント色 */
 }
 
+/* 商品规格 */
 .p-specs {
-  font-size: clamp(0.75rem, 1vw, 0.8125rem);
-  color: var(--text-secondary);
-  line-height: 1.6;
-  background: rgba(0,0,0,0.02);
-  padding: clamp(0.5rem, 0.8vw, 0.75rem);
-  border-radius: var(--radius-md);
-  margin-bottom: clamp(0.75rem, 1.2vw, 1rem);
-  word-break: break-word;
-  hyphens: auto;
-  box-sizing: border-box;
+  font-size: clamp(0.75rem, 1vw, 0.8125rem); /* フォントサイズ（レスポンシブ） */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  line-height: 1.6;                     /* 行間 */
+  background: rgba(0,0,0,0.02);         /* 半透明背景 */
+  padding: clamp(0.5rem, 0.8vw, 0.75rem); /* パディング（レスポンシブ） */
+  border-radius: var(--radius-md);      /* 圆角 */
+  margin-bottom: clamp(0.75rem, 1.2vw, 1rem); /* 下マージン（レスポンシブ） */
+  word-break: break-word;               /* 単語折り返し */
+  hyphens: auto;                        /* ハイフネーション */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 商品元信息 */
 .p-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  gap: 12px;                            /* 间隔 */
 }
 
+/* 商城标签 */
 .mall-tag {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 11px;                      /* 字体大小 */
+  padding: 4px 10px;                    /* 内边距 */
+  border-radius: 6px;                   /* 圆角 */
+  color: #fff;                          /* 白文字 */
+  font-weight: 600;                     /* 粗体 */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* 阴影 */
 }
 .mall-10 { background: linear-gradient(135deg, #bf0000, #990000); }
 .mall-20 { background: linear-gradient(135deg, #ff0033, #cc0000); }
 .mall-30 { background: linear-gradient(135deg, #ff5000, #e64a19); }
 .mall-40 { background: linear-gradient(135deg, #ff9900, #f57c00); }
 
+/* 卖家信息 */
 .seller {
-  font-size: 12px;
-  color: var(--text-secondary);
-  background: rgba(255,255,255,0.5);
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 12px;                      /* 字体大小 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  background: rgba(255,255,255,0.5);   /* 半透明背景 */
+  padding: 2px 8px;                     /* 内边距 */
+  border-radius: 4px;                   /* 小さな角丸 */
 }
 
+/* 商品操作 */
 .p-action {
-  width: clamp(12rem, 18vw, 15rem);
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(0.5rem, 0.8vw, 0.75rem);
-  border-left: 1px solid rgba(0,0,0,0.05);
-  padding-left: clamp(1rem, 1.5vw, 1.5rem);
-  min-width: 0;
-  box-sizing: border-box;
+  width: clamp(12rem, 18vw, 15rem);     /* 宽度（响应式） */
+  text-align: right;                    /* 右揃え */
+  display: flex;                        /* 弹性盒子 */
+  flex-direction: column;               /* 縦方向配置 */
+  align-items: flex-end;                /* 右揃え */
+  justify-content: center;              /* 居中对齐 */
+  gap: clamp(0.5rem, 0.8vw, 0.75rem);   /* 间隔（响应式） */
+  border-left: 1px solid rgba(0,0,0,0.05); /* 左ボーダー */
+  padding-left: clamp(1rem, 1.5vw, 1.5rem); /* 左パディング（レスポンシブ） */
+  min-width: 0;                         /* 最小宽度0 */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 商品价格 */
 .p-price {
-  font-size: clamp(1.5rem, 2.5vw, 1.75rem);
-  color: var(--danger-color);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
+  font-size: clamp(1.5rem, 2.5vw, 1.75rem); /* フォントサイズ（レスポンシブ） */
+  color: var(--danger-color);           /* ダンガーカラー */
+  font-weight: 800;                     /* 粗体 */
+  letter-spacing: -0.5px;               /* 文字間隔 */
+  line-height: 1.2;                     /* 行間 */
 }
 
+/* 商品价格日元符号 */
 .p-price .yen {
-  font-size: 16px;
-  margin-right: 4px;
-  font-weight: 600;
+  font-size: 16px;                      /* 字体大小 */
+  margin-right: 4px;                    /* 右マージン */
+  font-weight: 600;                     /* 粗体 */
 }
 
+/* 商店按钮 */
 .btn-shop {
-  display: inline-block;
-  padding: clamp(0.6rem, 1vw, 0.75rem) clamp(1rem, 1.5vw, 1.5rem);
-  background: var(--accent-gradient);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  font-size: clamp(0.85rem, 1.1vw, 0.875rem);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-  transition: var(--transition);
-  text-align: center;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
+  display: inline-block;                /* インラインブロック */
+  padding: clamp(0.6rem, 1vw, 0.75rem) clamp(1rem, 1.5vw, 1.5rem); /* パディング（レスポンシブ） */
+  background: var(--accent-gradient);   /* グラデーション背景 */
+  color: #fff;                          /* 白文字 */
+  font-weight: 600;                     /* 粗体 */
+  text-decoration: none;                /* テキストデコレーションなし */
+  font-size: clamp(0.85rem, 1.1vw, 0.875rem); /* フォントサイズ（レスポンシブ） */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); /* 阴影 */
+  transition: var(--transition);        /* 过渡动画 */
+  text-align: center;                   /* 居中对齐 */
+  width: 100%;                          /* 幅100% */
+  min-width: 0;                         /* 最小宽度0 */
+  box-sizing: border-box;               /* 盒子尺寸 */
 }
 
+/* 商店按钮悬停时 */
 .btn-shop:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);          /* 向上移动2px */
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); /* 强烈阴影 */
 }
 
+/* 趋势按钮 */
 .btn-trend {
-  background: transparent;
-  border: 1px solid var(--glass-border);
-  padding: 8px 16px;
-  font-size: 12px;
-  cursor: pointer;
-  color: var(--text-secondary);
-  border-radius: var(--radius-lg);
-  transition: var(--transition);
-  width: 100%;
+  background: transparent;              /* 透明背景 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  padding: 8px 16px;                    /* 内边距 */
+  font-size: 12px;                      /* 字体大小 */
+  cursor: pointer;                      /* 鼠标指针 */
+  color: var(--text-secondary);         /* 副文本颜色 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  transition: var(--transition);        /* 过渡动画 */
+  width: 100%;                          /* 幅100% */
 }
 
+/* 趋势按钮悬停时 */
 .btn-trend:hover {
-  background: rgba(99, 102, 241, 0.05);
-  color: var(--accent-color);
-  border-color: var(--accent-color);
+  background: rgba(99, 102, 241, 0.05); /* 半透明背景 */
+  color: var(--accent-color);           /* アクセント色 */
+  border-color: var(--accent-color);    /* ボーダー色 */
 }
 
-/* Pagination */
+/* ================================================
+   🔢 分页
+   ================================================ */
+/* 分页控制 */
 .pagination-controls {
-  margin-top: 40px;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
+  margin-top: 40px;                     /* 上マージン */
+  display: flex;                        /* 弹性盒子 */
+  justify-content: center;              /* 居中对齐 */
+  gap: 12px;                            /* 间隔 */
 }
 
+/* 分页按钮 */
 .pagination-controls button {
-  padding: 10px 20px;
-  border: 1px solid var(--glass-border);
-  background: var(--card-bg);
-  cursor: pointer;
-  border-radius: var(--radius-lg);
-  font-weight: 500;
-  transition: var(--transition);
-  color: var(--text-primary);
+  padding: 10px 20px;                   /* 内边距 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  background: var(--card-bg);           /* 背景色 */
+  cursor: pointer;                      /* 鼠标指针 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  font-weight: 500;                     /* 中粗体 */
+  transition: var(--transition);        /* 过渡动画 */
+  color: var(--text-primary);           /* 文本颜色 */
 }
 
+/* 分页按钮悬停时 */
 .pagination-controls button:hover:not(:disabled) {
-  background: #fff;
-  transform: translateY(-2px);
-  box-shadow: var(--glass-shadow);
-  color: var(--accent-color);
+  background: #fff;                     /* 白背景 */
+  transform: translateY(-2px);          /* 向上移动2px */
+  box-shadow: var(--glass-shadow);      /* 阴影 */
+  color: var(--accent-color);           /* アクセント色 */
 }
 
+/* 分页按钮无效时 */
 .pagination-controls button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  opacity: 0.5;                         /* 半透明 */
+  cursor: not-allowed;                  /* カーソル禁止 */
 }
 
-/* Modal */
+/* ================================================
+   📝 模态框
+   ================================================ */
+/* 价格趋势模态框 */
 .price-trend-modal {
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(0,0,0,0.6);         /* 半透明背景 */
+  backdrop-filter: blur(4px);           /* 背景模糊 */
 }
 
+/* 模态框内容 */
 .modal-content {
-  background: #fff;
-  border-radius: var(--radius-xl);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
-  border: 1px solid rgba(255,255,255,0.1);
-  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #fff;                     /* 白背景 */
+  border-radius: var(--radius-xl);      /* 圆角 */
+  box-shadow: 0 24px 60px rgba(0,0,0,0.2); /* 阴影 */
+  border: 1px solid rgba(255,255,255,0.1); /* 边框 */
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); /* スケールインアニメーション */
 }
 
+/* 缩放进入动画 */
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+  from { 
+    opacity: 0;                         /* 透明度0 */
+    transform: scale(0.95);             /* スケール0.95 */
+  }
+  to { 
+    opacity: 1;                         /* 透明度1 */
+    transform: scale(1);                /* スケール1 */
+  }
 }
 
+/* 模态框头部 */
 .modal-header {
-  padding: 24px;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 24px;                        /* 内边距 */
+  border-bottom: 1px solid rgba(0,0,0,0.05); /* 下划线 */
 }
 
+/* 模态框标题 */
 .modal-title {
-  font-size: 20px;
-  color: var(--text-primary);
+  font-size: 20px;                      /* 字体大小 */
+  color: var(--text-primary);           /* 文本颜色 */
 }
 
+/* 模态框关闭按钮 */
 .modal-close {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
+  width: 32px;                          /* 幅32px */
+  height: 32px;                         /* 高さ32px */
+  border-radius: 50%;                   /* 円形 */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  justify-content: center;              /* 居中对齐 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 模态框关闭按钮悬停时 */
 .modal-close:hover {
-  background: rgba(0,0,0,0.05);
-  color: var(--danger-color);
+  background: rgba(0,0,0,0.05);         /* 半透明背景 */
+  color: var(--danger-color);           /* ダンガーカラー */
 }
 
-/* 对比功能样式 */
+/* ================================================
+   🔄 对比功能样式
+   ================================================ */
+/* 对比按钮 */
 .btn-compare {
-  display: inline-block;
-  padding: 8px 16px;
-  background: #f0f0f0;
-  color: #333;
-  font-weight: 500;
-  text-decoration: none;
-  font-size: 13px;
-  border-radius: var(--radius-md);
-  border: 1px solid #ddd;
-  cursor: pointer;
-  transition: var(--transition);
-  text-align: center;
-  width: 100%;
+  display: inline-block;                /* インラインブロック */
+  padding: 8px 16px;                    /* 内边距 */
+  background: #f0f0f0;                  /* 背景色 */
+  color: #333;                          /* 文本颜色 */
+  font-weight: 500;                     /* 中粗体 */
+  text-decoration: none;                /* テキストデコレーションなし */
+  font-size: 13px;                      /* 字体大小 */
+  border-radius: var(--radius-md);      /* 圆角 */
+  border: 1px solid #ddd;               /* 边框 */
+  cursor: pointer;                      /* 鼠标指针 */
+  transition: var(--transition);        /* 过渡动画 */
+  text-align: center;                   /* 居中对齐 */
+  width: 100%;                          /* 幅100% */
 }
 
+/* 对比按钮悬停时 */
 .btn-compare:hover:not(:disabled) {
-  background: #e0e0e0;
-  transform: translateY(-1px);
+  background: #e0e0e0;                  /* 背景色 */
+  transform: translateY(-1px);          /* 上に1px移動 */
 }
 
 /* 无结果提示样式 */
 .no-results {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--text-secondary);
+  text-align: center;                   /* 居中对齐 */
+  padding: 40px 20px;                   /* 内边距 */
+  color: var(--text-secondary);         /* 副文本颜色 */
 }
 
 .no-results .note {
-  font-size: 14px;
-  margin-top: 12px;
-  color: #666;
-  font-style: italic;
+  font-size: 14px;                      /* 字体大小 */
+  margin-top: 12px;                     /* 上マージン */
+  color: #666;                          /* 文本颜色 */
+  font-style: italic;                   /* イタリック */
 }
 
 .btn-compare.selected {
-  background: var(--accent-gradient);
-  color: white;
-  border-color: var(--accent-color);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  background: var(--accent-gradient);   /* グラデーション背景 */
+  color: white;                         /* 白文字 */
+  border-color: var(--accent-color);    /* ボーダー色 */
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); /* 阴影 */
 }
 
 .btn-compare.selected:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.1);              /* 明るさ調整 */
 }
 
 .btn-compare:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  background: #f5f5f5;
-  color: #999;
+  opacity: 0.5;                         /* 半透明 */
+  cursor: not-allowed;                  /* カーソル禁止 */
+  background: #f5f5f5;                  /* 背景色 */
+  color: #999;                          /* 文本颜色 */
 }
 
+/* ================================================
+   📦 对比面板
+   ================================================ */
 /* 对比面板 */
 .compare-panel {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  margin-top: 32px;
-  overflow: hidden;
-  box-shadow: var(--glass-shadow);
-  animation: slideUp 0.3s ease-out;
+  background: var(--card-bg);           /* 背景色 */
+  backdrop-filter: blur(12px);          /* 背景模糊 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-lg);      /* 圆角 */
+  margin-top: 32px;                     /* 上マージン */
+  overflow: hidden;                     /* 隐藏溢出 */
+  box-shadow: var(--glass-shadow);      /* 阴影 */
+  animation: slideUp 0.3s ease-out;     /* スライドインアニメーション */
 }
 
+/* 滑入动画 */
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { 
+    opacity: 0;                         /* 透明度0 */
+    transform: translateY(20px);        /* 下に20px移動 */
+  }
+  to { 
+    opacity: 1;                         /* 透明度1 */
+    transform: translateY(0);           /* 元の位置 */
+  }
 }
 
+/* 对比面板头部 */
 .compare-panel-header {
-  background: rgba(99, 102, 241, 0.05);
-  padding: 20px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  background: rgba(99, 102, 241, 0.05); /* 半透明背景 */
+  padding: 20px 24px;                   /* 内边距 */
+  display: flex;                        /* 弹性盒子 */
+  justify-content: space-between;       /* 両端揃え */
+  align-items: center;                  /* 居中对齐 */
+  border-bottom: 1px solid rgba(0,0,0,0.05); /* 下划线 */
 }
 
+/* 对比面板头部标题 */
 .compare-panel-header h3 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
+  margin: 0;                            /* 外边距0 */
+  font-size: 18px;                      /* 字体大小 */
+  font-weight: 700;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
 }
 
+/* 清除按钮 */
 .btn-clear-compare {
-  padding: 8px 16px;
-  background: #ff4444;
-  color: white;
-  border: none;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: var(--transition);
+  padding: 8px 16px;                    /* 内边距 */
+  background: #ff4444;                  /* 背景色 */
+  color: white;                         /* 白文字 */
+  border: none;                         /* 无边框 */
+  border-radius: var(--radius-md);      /* 圆角 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 13px;                      /* 字体大小 */
+  font-weight: 500;                     /* 中粗体 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 清除按钮悬停时 */
 .btn-clear-compare:hover {
-  background: #cc3333;
-  transform: translateY(-2px);
+  background: #cc3333;                  /* 背景色 */
+  transform: translateY(-2px);          /* 向上移动2px */
 }
 
+/* ================================================
+   🛍️ 对比商品网格
+   ================================================ */
 /* 对比商品网格 */
 .compare-products-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  padding: 24px;
-  background: #fff;
+  display: grid;                        /* グリッドレイアウト */
+  grid-template-columns: repeat(4, 1fr); /* 4列 */
+  gap: 16px;                            /* 间隔 */
+  padding: 24px;                        /* 内边距 */
+  background: #fff;                     /* 白背景 */
 }
 
+/* 对比商品卡片 */
 .compare-product-card {
-  background: #f8f9fa;
-  border-radius: var(--radius-md);
-  padding: 16px;
-  position: relative;
-  border: 2px solid #e9ecef;
-  transition: var(--transition);
+  background: #f8f9fa;                  /* 背景色 */
+  border-radius: var(--radius-md);      /* 圆角 */
+  padding: 16px;                        /* 内边距 */
+  position: relative;                   /* 相対位置 */
+  border: 2px solid #e9ecef;            /* 边框 */
+  transition: var(--transition);        /* 过渡动画 */
 }
 
+/* 对比商品卡片悬停时 */
 .compare-product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-  border-color: var(--accent-color);
+  transform: translateY(-4px);          /* 上に4px移動 */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* 阴影 */
+  border-color: var(--accent-color);    /* ボーダー色 */
 }
 
+/* 删除按钮 */
 .btn-remove-compare {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #ff4444;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-  z-index: 2;
+  position: absolute;                   /* 絶対位置 */
+  top: 8px;                             /* 上位置 */
+  right: 8px;                           /* 右位置 */
+  width: 24px;                          /* 幅24px */
+  height: 24px;                         /* 高さ24px */
+  border-radius: 50%;                   /* 円形 */
+  background: #ff4444;                  /* 背景色 */
+  color: white;                         /* 白文字 */
+  border: none;                         /* 无边框 */
+  cursor: pointer;                      /* 鼠标指针 */
+  font-size: 14px;                      /* 字体大小 */
+  font-weight: bold;                    /* 粗体 */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  justify-content: center;              /* 居中对齐 */
+  transition: var(--transition);        /* 过渡动画 */
+  z-index: 2;                           /* zインデックス */
 }
 
+/* 删除按钮悬停时 */
 .btn-remove-compare:hover {
-  background: #cc3333;
-  transform: scale(1.1);
+  background: #cc3333;                  /* 背景色 */
+  transform: scale(1.1);                /* 拡大 */
 }
 
+/* 对比商品图片 */
 .compare-product-image {
-  width: 100%;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  background: white;
-  border-radius: var(--radius-sm);
-  border: 1px solid #eee;
+  width: 100%;                          /* 幅100% */
+  height: 120px;                        /* 高さ120px */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  justify-content: center;              /* 居中对齐 */
+  margin-bottom: 12px;                  /* 下マージン */
+  background: white;                    /* 白背景 */
+  border-radius: var(--radius-sm);      /* 小さな角丸 */
+  border: 1px solid #eee;               /* 边框 */
 }
 
+/* 对比商品图片图像 */
 .compare-product-image img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  max-width: 100%;                      /* 最大幅100% */
+  max-height: 100%;                     /* 最大高さ100% */
+  object-fit: contain;                  /* 画像フィット */
 }
 
+/* 对比商品信息 */
 .compare-product-info {
-  text-align: center;
+  text-align: center;                   /* 居中对齐 */
 }
 
+/* 对比商品名称 */
 .compare-product-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0 0 8px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.4;
+  font-size: 14px;                      /* 字体大小 */
+  font-weight: 600;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  margin: 0 0 8px 0;                    /* マージン */
+  display: -webkit-box;                 /* 弹性盒子 */
+  -webkit-line-clamp: 2;                /* 2行表示 */
+  -webkit-box-orient: vertical;         /* 縦方向 */
+  overflow: hidden;                     /* 隐藏溢出 */
+  line-height: 1.4;                     /* 行間 */
 }
 
+/* 对比商品价格 */
 .compare-product-price {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--danger-color);
-  margin-bottom: 8px;
+  font-size: 18px;                      /* 字体大小 */
+  font-weight: 800;                     /* 粗体 */
+  color: var(--danger-color);           /* ダンガーカラー */
+  margin-bottom: 8px;                   /* 下マージン */
 }
 
+/* 对比商品平台 */
 .compare-product-platform {
-  display: flex;
-  justify-content: center;
+  display: flex;                        /* 弹性盒子 */
+  justify-content: center;              /* 居中对齐 */
 }
 
+/* 对比商品占位符 */
 .compare-product-placeholder {
-  background: #f0f0f0;
-  border-radius: var(--radius-md);
-  border: 2px dashed #ccc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
+  background: #f0f0f0;                  /* 背景色 */
+  border-radius: var(--radius-md);      /* 圆角 */
+  border: 2px dashed #ccc;              /* ダッシュボーダー */
+  display: flex;                        /* 弹性盒子 */
+  align-items: center;                  /* 居中对齐 */
+  justify-content: center;              /* 居中对齐 */
+  min-height: 200px;                    /* 最小高さ200px */
 }
 
+/* プレースホルダーコンテンツ */
 .placeholder-content {
-  color: #999;
-  font-size: 14px;
-  text-align: center;
+  color: #999;                          /* 文本颜色 */
+  font-size: 14px;                      /* 字体大小 */
+  text-align: center;                   /* 居中对齐 */
 }
 
-/* 详细对比表格 */
+/* ================================================
+   📊 詳細比較テーブル
+   ================================================ */
+/* 詳細比較 */
 .compare-details {
-  padding: 0 24px 24px;
+  padding: 0 24px 24px;                 /* 内边距 */
 }
 
+/* 詳細比較タイトル */
 .compare-details h4 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 16px 0;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--accent-color);
+  font-size: 16px;                      /* 字体大小 */
+  font-weight: 700;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  margin: 0 0 16px 0;                   /* マージン */
+  padding-bottom: 8px;                  /* 下パディング */
+  border-bottom: 2px solid var(--accent-color); /* 下划线 */
 }
 
+/* 比較テーブルラッパー */
 .compare-table-wrapper {
-  overflow-x: auto;
-  border: 1px solid #eee;
-  border-radius: var(--radius-md);
-  background: white;
+  overflow-x: auto;                     /* 横スクロール */
+  border: 1px solid #eee;               /* 边框 */
+  border-radius: var(--radius-md);      /* 圆角 */
+  background: white;                    /* 白背景 */
 }
 
+/* 比較テーブル */
 .compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 600px;
+  width: 100%;                          /* 幅100% */
+  border-collapse: collapse;            /* ボーダー折り返しなし */
+  min-width: 600px;                     /* 最小幅600px */
 }
 
+/* 比較テーブルヘッダーとセル */
 .compare-table th,
 .compare-table td {
-  padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
+  padding: 12px 16px;                   /* 内边距 */
+  text-align: left;                     /* 左揃え */
+  border-bottom: 1px solid #eee;        /* 下划线 */
 }
 
+/* 比較テーブルヘッダー */
 .compare-table th {
-  background: #f8f9fa;
-  font-weight: 700;
-  color: var(--text-primary);
-  position: sticky;
-  top: 0;
+  background: #f8f9fa;                  /* 背景色 */
+  font-weight: 700;                     /* 粗体 */
+  color: var(--text-primary);           /* 文本颜色 */
+  position: sticky;                     /* スティッキー */
+  top: 0;                               /* 上位置 */
 }
 
+/* 比較テーブル最初のヘッダー */
 .compare-table th:first-child {
-  background: #e9ecef;
-  width: 120px;
-  position: sticky;
-  left: 0;
-  z-index: 1;
+  background: #e9ecef;                  /* 背景色 */
+  width: 120px;                         /* 幅120px */
+  position: sticky;                     /* スティッキー */
+  left: 0;                              /* 左位置 */
+  z-index: 1;                           /* zインデックス */
 }
 
+/* 比較テーブル最初のセル */
 .compare-table td:first-child {
-  background: #f8f9fa;
-  font-weight: 600;
-  position: sticky;
-  left: 0;
-  z-index: 1;
+  background: #f8f9fa;                  /* 背景色 */
+  font-weight: 600;                     /* 粗体 */
+  position: sticky;                     /* スティッキー */
+  left: 0;                              /* 左位置 */
+  z-index: 1;                           /* zインデックス */
 }
 
+/* 価格セル */
 .price-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: flex;                        /* 弹性盒子 */
+  flex-direction: column;               /* 縦方向配置 */
+  gap: 4px;                             /* 间隔 */
 }
 
+/* 価値 */
 .price-value {
-  font-weight: 700;
-  color: var(--danger-color);
+  font-weight: 700;                     /* 粗体 */
+  color: var(--danger-color);           /* ダンガーカラー */
 }
 
+/* 価格差 */
 .price-diff {
-  font-size: 12px;
-  color: #666;
+  font-size: 12px;                      /* 字体大小 */
+  color: #666;                          /* 文本颜色 */
 }
 
+/* 小さな購入ボタン */
 .btn-buy-small {
-  display: inline-block;
-  padding: 6px 12px;
-  background: var(--accent-gradient);
-  color: white;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: var(--radius-sm);
-  transition: var(--transition);
-  text-align: center;
+  display: inline-block;                /* インラインブロック */
+  padding: 6px 12px;                    /* 内边距 */
+  background: var(--accent-gradient);   /* グラデーション背景 */
+  color: white;                         /* 白文字 */
+  text-decoration: none;                /* テキストデコレーションなし */
+  font-size: 12px;                      /* 字体大小 */
+  font-weight: 500;                     /* 中粗体 */
+  border-radius: var(--radius-sm);      /* 小さな角丸 */
+  transition: var(--transition);        /* 过渡动画 */
+  text-align: center;                   /* 居中对齐 */
 }
 
+/* 小さな購入ボタンホバー時 */
 .btn-buy-small:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);          /* 上に1px移動 */
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); /* 阴影 */
 }
 
-/* 响应式对比面板 */
+/* ================================================
+   📱 レスポンシブ対応
+   ================================================ */
+/* 991px以下 */
 @media (max-width: 991px) {
   .compare-products-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* 2列 */
   }
   
   .compare-table th:first-child,
   .compare-table td:first-child {
-    position: static;
+    position: static;                   /* 静的位置 */
   }
 }
 
+/* 768px以下 */
 @media (max-width: 768px) {
   .compare-products-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr;         /* 1列 */
   }
   
   .compare-panel-header {
-    flex-direction: column;
-    gap: 12px;
-    text-align: center;
+    flex-direction: column;             /* 縦方向配置 */
+    gap: 12px;                          /* 间隔 */
+    text-align: center;                 /* 居中对齐 */
   }
   
   .compare-details {
-    padding: 0 16px 16px;
+    padding: 0 16px 16px;               /* 内边距 */
   }
   
   .compare-table-wrapper {
-    font-size: 14px;
+    font-size: 14px;                    /* 字体大小 */
   }
   
   .compare-table th,
   .compare-table td {
-    padding: 8px 12px;
+    padding: 8px 12px;                  /* 内边距 */
   }
 }
 
+/* 480px以下 */
 @media (max-width: 480px) {
   .compare-products-grid {
-    padding: 16px;
-    gap: 12px;
+    padding: 16px;                      /* 内边距 */
+    gap: 12px;                          /* 间隔 */
   }
   
   .compare-product-card {
-    padding: 12px;
+    padding: 12px;                      /* 内边距 */
   }
   
   .compare-product-image {
-    height: 100px;
+    height: 100px;                      /* 高さ100px */
   }
   
   .compare-product-name {
-    font-size: 13px;
+    font-size: 13px;                    /* 字体大小 */
   }
   
   .compare-product-price {
-    font-size: 16px;
+    font-size: 16px;                    /* 字体大小 */
   }
 }

@@ -1,58 +1,82 @@
+// ================================================
+// 💰 比价页面组件 - 商品价格比较核心功能
+// ================================================
+
+// 📦 导入必要的React核心库
 import React, { useState, useEffect, useCallback } from 'react';
+// 🔄 导入路由参数钩子
 import { useSearchParams } from 'react-router-dom';
+// 🎨 导入页面样式
 import './ComparePage.css';
-import { goodsApi, categoryApi, userApi } from '../services/api';
+// 🔧 导入API服务
+import { goodsApi, userApi } from '../services/api';
 
+// ================================================
+// 📊 数据接口定义
+// ================================================
+
+// 商品数据接口
 interface Product {
-  goodsId?: number;
-  goodsName: string;
-  goodsPrice: number;
-  goodsLink: string;
-  imgUrl?: string;
-  mallType: number;
+  goodsId?: number;      // 商品ID（可选）
+  goodsName: string;     // 商品名称
+  goodsPrice: number;    // 商品价格
+  goodsLink: string;     // 商品链接
+  imgUrl?: string;       // 图片URL（可选）
+  mallType: number;      // 平台类型
 }
 
+// 比价组接口
 interface CompareGroup {
-  goodsName: string;
-  goodsList: Product[];
-  lowestPrice: number | null;
-  lowestPlatform?: string;
+  goodsName: string;        // 商品名称
+  goodsList: Product[];     // 商品列表
+  lowestPrice: number | null; // 最低价格
+  lowestPlatform?: string;  // 最低价格平台（可选）
 }
 
+// ================================================
+// 💰 比价页面主组件
+// ================================================
 const ComparePage: React.FC = () => {
+  // 🧭 获取URL搜索参数
   const [searchParams] = useSearchParams();
   
-  // 从 sessionStorage 恢复状态
+  // 🔍 搜索关键词状态（支持页面刷新后恢复）
   const [query, setQuery] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_query');
     return searchParams.get('query') || saved || '';
   });
   
+  // 📦 比价结果分组状态
   const [compareGroups, setCompareGroups] = useState<CompareGroup[]>(() => {
     const saved = sessionStorage.getItem('comparePage_compareGroups');
     return saved ? JSON.parse(saved) : [];
   });
   
+  // ⏳ 加载状态
   const [loading, setLoading] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_loading');
     return saved ? JSON.parse(saved) : false;
   });
   
+  // ❌ 错误信息状态
   const [error, setError] = useState<string | null>(() => {
     const saved = sessionStorage.getItem('comparePage_error');
     return saved ? JSON.parse(saved) : null;
   });
   
+  // 📋 排序选项状态
   const [sortOption, setSortOption] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_sortOption');
-    return saved || 'price_asc';
+    return saved || 'price_asc';  // 默认价格升序
   });
   
+  // 🛍️ 选中的平台筛选状态
   const [selectedPlatforms, setSelectedPlatforms] = useState<number[]>(() => {
     const saved = sessionStorage.getItem('comparePage_selectedPlatforms');
     return saved ? JSON.parse(saved) : [];
   });
   
+  // 💰 价格区间筛选状态
   const [minPrice, setMinPrice] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_minPrice');
     return saved || '';
@@ -63,14 +87,15 @@ const ComparePage: React.FC = () => {
     return saved || '';
   });
   
+  // 📄 分页状态
   const [currentPage, setCurrentPage] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_currentPage');
-    return saved ? parseInt(saved) : 1;
+    return saved ? parseInt(saved) : 1;  // 默认第1页
   });
   
   const [pageSize, setPageSize] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_pageSize');
-    return saved ? parseInt(saved) : 50;
+    return saved ? parseInt(saved) : 50;  // 默认每页50条
   });
   
 
@@ -97,9 +122,10 @@ const ComparePage: React.FC = () => {
   
 
   
-  // Search Source
+  // 🔍 搜索来源状态（本地搜索 vs 比价搜索）
   const [searchSource, setSearchSource] = useState<'local' | 'compare'>('compare');
   
+  // 页面加载时恢复搜索来源设置
   useEffect(() => {
     const saved = sessionStorage.getItem('comparePage_searchSource');
     if (saved === 'local' || saved === 'compare') {
@@ -107,11 +133,13 @@ const ComparePage: React.FC = () => {
     }
   }, []);
   
+  // ✅ 已执行的搜索关键词
   const [executedQuery, setExecutedQuery] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_executedQuery');
     return saved || '';
   });
   
+  // 📊 总商品数量
   const [totalItems, setTotalItems] = useState(() => {
     const saved = sessionStorage.getItem('comparePage_totalItems');
     return saved ? parseInt(saved) : 0;
@@ -119,6 +147,7 @@ const ComparePage: React.FC = () => {
   
 
 
+  // 🏷️ 各种属性筛选状态
   const [selectedBrands, setSelectedBrands] = useState<string[]>(() => {
     const saved = sessionStorage.getItem('comparePage_selectedBrands');
     return saved ? JSON.parse(saved) : [];
@@ -154,13 +183,12 @@ const ComparePage: React.FC = () => {
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Dynamic Filters State
-  const [categories, setCategories] = useState<{ catId: number, catName: string, children?: any[] }[]>([]);
-  const [dynamicFilters, setDynamicFilters] = useState<{ id: number, name: string, type: string, attrId: number, attrName: string, values?: string[] }[]>([]);
-  const [selectedDynamicFilters, setSelectedDynamicFilters] = useState<Record<string, string>>({});
-  const [currentCatId, setCurrentCatId] = useState<number | null>(null);
+  // 分类相关状态已移除
 
-  // 状態をsessionStorageに保存
+  // ================================================
+  // 💾 状态持久化 - 将状态保存到sessionStorage
+  // 页面刷新后可以恢复用户操作状态
+  // ================================================
   useEffect(() => {
     sessionStorage.setItem('comparePage_query', query);
   }, [query]);
@@ -233,14 +261,7 @@ const ComparePage: React.FC = () => {
     sessionStorage.setItem('comparePage_totalItems', totalItems.toString());
   }, [totalItems]);
   
-  // Fetch categories on mount
-  useEffect(() => {
-    categoryApi.getList().then(res => {
-      if (res.data.code === 200) {
-        setCategories(res.data.data);
-      }
-    }).catch(err => console.warn("Failed to fetch categories", err));
-  }, []);
+  // 分类功能已移除，使用静态分类
 
   // ページ読み込み時にURLパラメータがある場合のみ検索を実行
   useEffect(() => {
@@ -250,18 +271,7 @@ const ComparePage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Fetch dynamic attributes when category changes
-  useEffect(() => {
-    if (currentCatId) {
-      categoryApi.getAttributes(currentCatId).then(res => {
-        if (res.data.code === 200) {
-          setDynamicFilters(res.data.data);
-        }
-      }).catch(err => console.warn("Failed to fetch attributes", err));
-    } else {
-      setDynamicFilters([]);
-    }
-  }, [currentCatId]);
+  // 分类属性功能已移除
 
   // Auto-search when filters change (Local Mode only)
   useEffect(() => {
@@ -269,7 +279,7 @@ const ComparePage: React.FC = () => {
       searchProducts(executedQuery || query);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedDynamicFilters, currentCatId, currentPage, pageSize, searchSource, selectedPlatforms, executedQuery, query]);
+  }, [currentPage, pageSize, searchSource, selectedPlatforms, executedQuery, query]);
 
 
 
@@ -298,7 +308,7 @@ const ComparePage: React.FC = () => {
         const minP = minPrice ? Number(minPrice) : undefined;
         const maxP = maxPrice ? Number(maxPrice) : undefined;
         // Debug log removed
-        const response = await goodsApi.getGoodsPage(searchQuery, selectedDynamicFilters, currentCatId || undefined, currentPage, pageSize, minP, maxP, selectedPlatforms);
+        const response = await goodsApi.getGoodsPage(searchQuery, {}, undefined, currentPage, pageSize, minP, maxP, selectedPlatforms);
         // Debug log removed
 
         if (response.data && response.data.code === 200) {
@@ -359,13 +369,6 @@ const ComparePage: React.FC = () => {
             }
           }
           setCompareGroups(processedData);
-          // 调试: 输出当前组的简要信息，确认 Yahoo 条目是否在结果中
-          console.log('ComparePage: updated compareGroups', processedData.map((g: any) => ({
-            goodsName: g.goodsName,
-            count: g.goodsList.length,
-            mallTypes: g.goodsList.map((p: any) => p.mallType)
-          })));
-          
           setCompareGroups(processedData);
           setLoading(false);
           return;
@@ -419,41 +422,13 @@ const ComparePage: React.FC = () => {
       // 使用api.ts中定义のAPIサービス
       const response = await goodsApi.compareGoods(searchQuery);
       
-      // 添加详细的响应データ调试
-      console.log('🔍 API响应详情:', {
-        status: response.status,
-        statusText: response.statusText,
-        headers: response.headers,
-        data: response.data
-      });
+      // API响应处理
 
       let responseData = [];
       
-      // 更严格的レスポンスデータチェック
-      if (response.data) {
-        console.log('📊 响应data结构:', typeof response.data, response.data);
-        
-        if (response.data.data) {
-          console.log('📦 data.data结构:', typeof response.data.data, response.data.data);
-          responseData = Array.isArray(response.data.data) ? response.data.data : [response.data.data];
-          console.log('📋 处理後のresponseData:', responseData.length, '个项目');
-          
-          // 详细检查每个データ項
-          responseData.forEach((item: any, index: number) => {
-            console.log(`📦 データ項[${index}]:`, {
-              type: typeof item,
-              keys: Object.keys(item || {}),
-              goodsName: item?.goodsName,
-              goodsList: item?.goodsList,
-              goodsListType: Array.isArray(item?.goodsList) ? 'array' : typeof item?.goodsList,
-              goodsListLength: Array.isArray(item?.goodsList) ? item.goodsList.length : 'N/A'
-            });
-          });
-        } else {
-          console.log('⚠️ response.data.data 不存在');
-        }
-      } else {
-        console.log('❌ response.data 不存在');
+      // 响应数据处理
+      if (response.data && response.data.data) {
+        responseData = Array.isArray(response.data.data) ? response.data.data : [response.data.data];
       }
 
       // レスポンスデータを処理
@@ -555,8 +530,7 @@ const ComparePage: React.FC = () => {
         }
       }
 
-      // Debug: log the kinds of mallTypes in current results
-      console.log('ComparePage: after processing, groups:', processedData.map((g: any) => g.goodsList.map((p: any) => p.mallType)));
+      // 处理完成后的结果更新
       
       setCompareGroups(processedData);
       setLoading(false);
@@ -608,7 +582,7 @@ const ComparePage: React.FC = () => {
       }
       console.warn(err);
     }
-  }, [searchSource, selectedDynamicFilters, currentCatId, currentPage, pageSize, selectedPlatforms, minPrice, maxPrice]);
+  }, [searchSource, currentPage, pageSize, selectedPlatforms, minPrice, maxPrice]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -814,40 +788,7 @@ const ComparePage: React.FC = () => {
           <div className="sidebar">
             {/* Category Tree (Local Mode) removed by request */}
 
-            {/* Dynamic Filters (Local Mode + Category Selected) */}
-            {searchSource === 'local' && dynamicFilters.length > 0 && (
-              <div className="sidebar-section dynamic-filters">
-                <h3 className="sidebar-title">属性フィルター</h3>
-                {dynamicFilters.map(attr => (
-                  <div key={attr.id} className="filter-group">
-                    <h4>{attr.name}</h4>
-                    <ul className="filter-options">
-                      {(attr as any).values && (attr as any).values.map((val: string) => (
-                        <li key={val}>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={selectedDynamicFilters[attr.id] === val}
-                              onChange={() => {
-                                setSelectedDynamicFilters(prev => {
-                                  if (prev[attr.id] === val) {
-                                    const next = { ...prev };
-                                    delete next[attr.id];
-                                    return next;
-                                  }
-                                  return { ...prev, [attr.id]: val };
-                                });
-                              }}
-                            />
-                            {val}
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            )}
+            {/* 动态过滤器功能已移除 */}
 
             {/* Compare mode category filters removed by request */}
 

@@ -1,109 +1,96 @@
-// 个人资料页面组件
+// ================================================
+// 👤 个人资料页面组件
 // 负责展示和管理用户的个人信息、功能统计等
-import React, { useState, useEffect } from 'react';
-import { userApi, disclosureApi, notificationApi } from '../services/api';
-import { useNavigate } from 'react-router-dom';
+// ================================================
 
+// 📦 导入必要的React核心库
+import React, { useState, useEffect } from 'react';
+// 🔧 导入API服务模块
+import { userApi, disclosureApi, notificationApi } from '../services/api';
+// 🔄 导入路由导航钩子
+import { useNavigate } from 'react-router-dom';
+// 📡 导入WebSocket服务
 import { useWebSocket } from '../services/websocketService';
+// 🔔 导入通知计数Hook
+import { useNotificationCount } from '../hooks/useNotificationCount';
+// 🎨 导入页面样式
 import './ProfilePage.css';
 
+// ================================================
+// 👤 个人资料页面主组件
+// ================================================
 const ProfilePage: React.FC = () => {
+  // 🧭 路由导航钩子
   const navigate = useNavigate();
 
-  // 用户基本信息状态
+  // 👤 用户基本信息状态
   const [profile, setProfile] = useState<{ id: number; name: string; nickname?: string } | null>(null);
   
-  // 错误信息状态
+  // ❌ 错误信息状态
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   
-  // 移除编辑模式状态
-
-  // 功能统计计数状态
+  // 📊 功能统计计数状态
   const [featureCounts, setFeatureCounts] = useState([
-    { id: 4, name: 'マイ投稿', icon: '📢', count: 0 },
-    { id: 5, name: '通知', icon: '🔔', count: 0 }
+    { id: 4, name: 'マイ投稿', icon: '📢', count: 0 },  // 我的投稿
+    { id: 5, name: '通知', icon: '🔔', count: 0 }       // 通知数量
   ]);
 
-  // 使用WebSocket服务接收实时通知
+  // 🔔 使用统一的通知计数Hook
+  const { notificationCount, refreshNotificationCount } = useNotificationCount();
+
+  // 📡 使用WebSocket服务接收实时通知
   // 监听消息事件并相应地更新UI
   useWebSocket({
     onMessage: (message) => {
-      console.log('Received WebSocket message in Profile:', message);
       if (message.type === 'notification') {
         // 收到新通知时刷新通知计数
-        loadNotificationCount();
+        refreshNotificationCount();
       }
     },
     onOpen: () => {
-      console.log('WebSocket connected for profile');
+      // WebSocket连接成功
     },
     onClose: (event) => {
-      console.log('WebSocket disconnected from profile:', event);
+      // WebSocket连接关闭
     },
     onError: (error) => {
       console.error('WebSocket error in profile:', error);
     },
     onNotification: (notification) => {
-      console.log('Received notification via WebSocket in profile:', notification);
       // 收到实时通知时更新通知计数
-      loadNotificationCount();
+      refreshNotificationCount();
     }
   });
 
-  // 组件挂载时加载用户数据
+  // 🔄 组件挂载时加载用户数据
   useEffect(() => {
     loadUserData();
   }, []);
 
-  /**
-   * 加载通知计数
-   * 获取用户未读通知数量并更新状态
-   */
-  const loadNotificationCount = async () => {
-    try {
-      const notiRes = await notificationApi.getMyNotifications();
-      if (notiRes?.data?.code === 200) {
-        const notiList = notiRes?.data?.data || [];
-        const unreadList = notiList.filter((n: { isRead: number }) => n.isRead === 0);
-
-        let notiCount = 0;
-        if (unreadList.length > 0) {
-          // 检查最新消息时间是否比上次点击时间更新
-          const latestMsg = unreadList[0]; // 假设后端已按时间倒序返回
-          const latestTime = new Date(latestMsg.createTime).getTime();
-          const lastCheck = parseInt(localStorage.getItem('last_notification_check_time') || '0');
-
-          if (latestTime > lastCheck) {
-            notiCount = unreadList.length;
-          }
-        }
-
-        setFeatureCounts(prev =>
-          prev.map(item => {
-            if (item.id === 5) return { ...item, count: notiCount };
-            return item;
-          })
-        );
-      }
-    } catch (notiError) {
-      console.warn('通知情報取得エラー:', notiError);
-    }
-  };
+  // 🔔 监听通知计数变化并更新功能统计
+  useEffect(() => {
+    setFeatureCounts(prev =>
+      prev.map(item => {
+        if (item.id === 5) return { ...item, count: notificationCount };
+        return item;
+      })
+    );
+  }, [notificationCount]);
 
   /**
-   * 加载用户数据
+   * 📥 加载用户数据
    * 获取用户基本信息、投稿统计和通知信息
    * 包含完善的错误处理和降级机制
    */
   const loadUserData = async () => {
     try {
-      // 获取用户基本信息
+      // 👤 获取用户基本信息
       const meRes = await userApi.getProfile();
       
-      // 更严格的错误检查
+      // 🛡️ 更严格的错误检查
       if (!meRes) {
-        // 如果API调用失败，使用模拟数据
-        console.warn('API调用失败，使用模拟数据');
+        // 如果API调用失败，使用模拟数据作为降级方案
+        console.warn('API调用失败，使用模拟データ');
         setProfile({
           id: 1,
           name: 'テストユーザー',
@@ -114,8 +101,8 @@ const ProfilePage: React.FC = () => {
       }
       
       if (!meRes.data) {
-        // 如果响应数据为空，使用模拟数据
-        console.warn('API响应数据为空，使用模拟数据');
+        // 如果响应数据为空，使用模拟データ作为备选
+        console.warn('APIレスポンスデータ为空、使用模拟データ');
         setProfile({
           id: 1,
           name: 'テストユーザー',
@@ -125,15 +112,15 @@ const ProfilePage: React.FC = () => {
         return;
       }
       
-      // 检查多种可能的成功状态码
+      // ✅ 检查多种可能的成功状态代码
       const successCodes = [200, 0, '200', '0'];
       const isSuccessful = successCodes.includes(meRes.data.code) || 
                           (meRes.data.code === undefined && meRes.data.data);
       
       if (!isSuccessful) {
-        const errorMessage = meRes.data.message || meRes.data.msg || `API错误: ${meRes.data.code}`;
-        // 即使API返回错误，也显示模拟数据
-        console.warn('API返回错误，使用模拟数据:', errorMessage);
+        const errorMessage = meRes.data.message || meRes.data.msg || `APIエラー: ${meRes.data.code}`;
+        // 即使API返回错误，也要显示降级数据
+        console.warn('API返回エラー、使用する:', errorMessage);
         setProfile({
           id: 1,
           name: 'テストユーザー',
@@ -145,8 +132,8 @@ const ProfilePage: React.FC = () => {
 
       const me = meRes.data.data;
       if (!me) {
-        // 如果用户数据为空，使用模拟数据
-        console.warn('用户数据为空，使用模拟数据');
+        // 如果用户信息为空，使用默认数据
+        console.warn('ユーザー情報が空、使用する');
         setProfile({
           id: 1,
           name: 'テストユーザー',
@@ -162,7 +149,7 @@ const ProfilePage: React.FC = () => {
         nickname: me.nickname
       });
       
-      // 移除编辑表单初始化
+      // 移除編集表单初期化
       
 
 
@@ -183,46 +170,18 @@ const ProfilePage: React.FC = () => {
           );
         }
       } catch (tipError) {
-        // 不显示投稿情報错误，以免影響主流程
+        // 不表示投稿情報エラー、以免影響主フロー
       }
 
-      // 通知取得
-      try {
-        const notiRes = await notificationApi.getMyNotifications();
-        if (notiRes?.data?.code === 200) {
-          const notiList = notiRes?.data?.data || [];
-          const unreadList = notiList.filter((n: { isRead: number }) => n.isRead === 0);
-
-          let notiCount = 0;
-          if (unreadList.length > 0) {
-            // 最新メッセージ時間が前回のクリック時間より新しいかチェック
-            const latestMsg = unreadList[0]; // 假设后端已按時間倒序返回
-            const latestTime = new Date(latestMsg.createTime).getTime();
-            const lastCheck = parseInt(localStorage.getItem('last_notification_check_time') || '0');
-
-            if (latestTime > lastCheck) {
-              notiCount = unreadList.length;
-            }
-          }
-
-          setFeatureCounts(prev =>
-            prev.map(item => {
-              if (item.id === 5) return { ...item, count: notiCount };
-              return item;
-            })
-          );
-        }
-      } catch (notiError) {
-        // 不显示通知错误，以免影響主流程
-      }
+      // 通知计数はuseNotificationCount Hookで処理済み
     } catch (error: any) {
-      // 检查错误类型并提供更精确の错误情報
+      // 検査エラータイプ並提供より正確なエラーメッセージ
       if (error.response) {
-        // 服务器响应了错误状态码
-        console.error('服务器响应错误:', error.response.status, error.response.data);
+        // サーバーがエラーステータスコードを返した
+        console.error('サーバーレスポンスエラー:', error.response.status, error.response.data);
         
         if (error.response.status === 401) {
-          // 401错误可能是因为JWT过期，尝试刷新页面以重新获取令牌
+          // 401エラーはJWTの期限切れが原因である可能性があるため、ページをリロードして新しいトークンを取得する
           setErrorMsg('ログイン情報の期限が切れています。ページを再読み込みします。');
           setTimeout(() => {
             window.location.reload();
@@ -239,12 +198,12 @@ const ProfilePage: React.FC = () => {
           setErrorMsg(displayMessage);
         }
       } else if (error.request) {
-        // 请求已发出但没有收到响应
-        console.error('网络请求无响应:', error.request);
+        // リクエストは送信されたが、レスポンスは受け取られなかった
+        console.error('ネットワークリクエスト無レスポンス:', error.request);
         setErrorMsg('ネットワーク接続エラー。インターネット接続を確認してください。');
       } else {
-        // 其他错误
-        console.error('其他错误:', error.message);
+        // その他のエラー
+        console.error('その他のエラー:', error.message);
         const errorMessage = error.message || '不明なエラー';
         setErrorMsg(`予期せぬエラーが発生しました: ${errorMessage}`);
       }
@@ -252,18 +211,18 @@ const ProfilePage: React.FC = () => {
   };
 
   /**
-   * 处理功能卡片点击事件
-   * 根据不同的功能ID导航到相应的页面
-   * @param id 功能卡片ID
+   * 機能カードクリックイベント処理
+   * 機能IDに応じて適切なページにナビゲートする
+   * @param id 機能カードID
    */
   const handleFeatureClick = (id: number) => {
     switch (id) {
       case 4:
-        // 跳转到我的投稿页面
+        // マイ投稿ページに移動
         navigate('/my-tip');
         break;
       case 5:
-        // 更新最后查看时间，消除红点，并跳转到通知页面
+        // 最終確認時間を更新し、赤点を消去し、通知ページに移動
         localStorage.setItem('last_notification_check_time', Date.now().toString());
         navigate('/notifications');
         break;
@@ -272,30 +231,12 @@ const ProfilePage: React.FC = () => {
     }
   };
 
-  /**
-   * 移除编辑模式切换功能
-   */
-
-  /**
-   * 移除表单输入处理功能
-   */
-
-  /**
-   * 移除年龄计算功能
-   */
-
-  /**
-   * 移除保存用户资料功能
-   */
-
-  // 健康检查函数被移除
-
   return (
     <div className="profile-container">
       <div className="profile-layout">
-        {/* 主要内容区域 */}
+        {/* 主要コンテンツエリア */}
         <div className="main-content">
-          {/* 用户头部信息 */}
+          {/* ユーザーヘッダー情報 */}
           <div className="user-header">
             <div className="user-avatar-section">
               <div className="avatar-placeholder">
@@ -313,14 +254,12 @@ const ProfilePage: React.FC = () => {
               </div>
               
               <div className="edit-action">
-                {/* 移除编辑按钮 */}
+                {/* 移除編集ボタン */}
               </div>
             </div>
           </div>
 
-          {/* 移除编辑表单 */}
-
-          {/* 功能统计卡片 */}
+          {/* 機能統計カード */}
           <div className="stats-section">
             {errorMsg && (
               <div className="error-alert">
@@ -352,11 +291,7 @@ const ProfilePage: React.FC = () => {
               ))}
             </div>
           </div>
-
-
         </div>
-        
-
       </div>
     </div>
   );

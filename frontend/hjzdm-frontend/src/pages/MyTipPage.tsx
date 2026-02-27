@@ -20,8 +20,6 @@ const MyTipPage: React.FC = () => {
   const [showForm, setShowForm] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
   
-
-  
   // Form state
   const [formData, setFormData] = useState({
     title: '',

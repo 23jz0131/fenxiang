@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { disclosureApi } from '../services/api';
 import { useNavigate } from 'react-router-dom';
-import Header from '../components/Header';
 import './SubmitDisclosurePage.css';
 
 const SubmitDisclosurePage: React.FC = () => {
@@ -60,7 +59,6 @@ const SubmitDisclosurePage: React.FC = () => {
 
   return (
     <div className="submit-disclosure-container">
-      <Header />
       <div className="submit-disclosure-content">
         <h1>投稿フォーム</h1>
         

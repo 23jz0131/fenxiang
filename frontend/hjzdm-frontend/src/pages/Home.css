@@ -1,84 +1,113 @@
+/* ================================================
+   🎨 全局CSS变量定义
+   ================================================ */
 :root {
-  --primary-bg: #f8fafc;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
-  --accent-color: #6366f1;
-  --accent-hover: #4f46e5;
-  --danger-color: #ef4444;
-  --success-color: #10b981;
-  --radius-xl: 24px;
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --primary-bg: #f8fafc;          /* 主背景色 */
+  --card-bg: rgba(255, 255, 255, 0.85);  /* 卡片背景色（半透明）*/
+  --glass-border: rgba(255, 255, 255, 0.5); /* 毛玻璃边框色 */
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07); /* 毛玻璃阴影 */
+  --text-primary: #1f2937;        /* 主要文字颜色 */
+  --text-secondary: #6b7280;      /* 次要文字颜色 */
+  --accent-color: #6366f1;        /* 强调色（主色调）*/
+  --accent-hover: #4f46e5;        /* 强调色悬停状态 */
+  --danger-color: #ef4444;        /* 危险色（错误/删除）*/
+  --success-color: #10b981;       /* 成功色（正确/完成）*/
+  --radius-xl: 24px;              /* 超大圆角 */
+  --radius-lg: 16px;              /* 大圆角 */
+  --radius-md: 12px;              /* 中等圆角 */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* 动画过渡效果 */
 }
 
+/* ================================================
+   🏠 主页容器样式
+   ================================================ */
 .home {
-  padding: 0;
-  max-width: 100%;
-  margin: 0;
-  background: var(--primary-bg);
-  min-height: 100vh;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: var(--text-primary);
+  padding: 0;                           /* 无内边距 */
+  max-width: 100%;                      /* 最大宽度100% */
+  margin: 0;                            /* 无外边距 */
+  background: var(--primary-bg);        /* 使用主背景色 */
+  min-height: 100vh;                    /* 最小高度为视口高度 */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; /* 字体设置 */
+  color: var(--text-primary);           /* 主要文字颜色 */
 }
 
+/* ================================================
+   📦 主页内容容器布局
+   ================================================ */
 .home-container {
-  display: flex;
-  max-width: 90vw;
-  margin: clamp(2rem, 4vh, 4rem) auto;
-  gap: clamp(1.5rem, 2.5vw, 2rem);
-  align-items: flex-start;
-  padding: 0 clamp(1rem, 2vw, 1.5rem);
-  animation: fadeIn 0.6s ease-out;
-  width: 100%;
-  box-sizing: border-box;
+  display: flex;                        /* 弹性布局 */
+  max-width: 90vw;                      /* 最大宽度为视口宽度的90% */
+  margin: clamp(2rem, 4vh, 4rem) auto;   /* 响应式外边距 */
+  gap: clamp(1.5rem, 2.5vw, 2rem);       /* 响应式间距 */
+  align-items: flex-start;              /* 子元素顶部对齐 */
+  padding: 0 clamp(1rem, 2vw, 1.5rem);   /* 响应式内边距 */
+  animation: fadeIn 0.6s ease-out;       /* 页面加载淡入动画 */
+  width: 100%;                          /* 宽度100% */
+  box-sizing: border-box;               /* 盒模型包含边框和内边距 */
 }
 
+/* ================================================
+   ✨ 淡入动画关键帧
+   ================================================ */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { 
+    opacity: 0;                         /* 初始透明度为0 */
+    transform: translateY(20px);        /* 向下偏移20px */
+  }
+  to { 
+    opacity: 1;                         /* 最终透明度为1 */
+    transform: translateY(0);           /* 回到原始位置 */
+  }
 }
 
-/* Sidebar */
+/* ================================================
+   📋 侧边栏布局
+   ================================================ */
 .home-sidebar {
-  width: clamp(15rem, 20vw, 20rem);
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 1.5vw, 1.5rem);
-  min-width: 0;
+  width: clamp(15rem, 20vw, 20rem);      /* 响应式宽度 */
+  flex-shrink: 0;                        /* 不允许收缩 */
+  display: flex;                         /* 弹性布局 */
+  flex-direction: column;                /* 垂直排列 */
+  gap: clamp(1rem, 1.5vw, 1.5rem);        /* 响应式间距 */
+  min-width: 0;                          /* 最小宽度为0 */
 }
 
+/* ================================================
+   📦 侧边栏盒子样式
+   ================================================ */
 .sidebar-box {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
-  overflow: hidden;
-  transition: var(--transition);
+  background: var(--card-bg);            /* 卡片背景色 */
+  backdrop-filter: blur(12px);           /* 背景模糊效果 */
+  -webkit-backdrop-filter: blur(12px);   /* Safari兼容性 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-lg);       /* 圆角 */
+  box-shadow: var(--glass-shadow);       /* 阴影效果 */
+  overflow: hidden;                      /* 隐藏溢出内容 */
+  transition: var(--transition);         /* 过渡动画 */
 }
 
+/* ================================================
+   🖱️ 侧边栏悬停效果
+   ================================================ */
 .sidebar-box:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  transform: translateY(-2px);           /* 向上移动2px */
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08); /* 增强阴影 */
 }
 
+/* ================================================
+   📑 侧边栏标题样式
+   ================================================ */
 .sidebar-header {
-  background: linear-gradient(to right, rgba(99, 102, 241, 0.05), transparent);
-  padding: 16px 20px;
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  background: linear-gradient(to right, rgba(99, 102, 241, 0.05), transparent); /* 渐变背景 */
+  padding: 16px 20px;                    /* 内边距 */
+  margin: 0;                             /* 无外边距 */
+  font-size: 15px;                       /* 字体大小 */
+  font-weight: 700;                      /* 字体粗细 */
+  color: var(--text-primary);            /* 文字颜色 */
+  border-bottom: 1px solid rgba(0,0,0,0.05); /* 底部边框 */
+  display: flex;                         /* 弹性布局 */
+  align-items: center;                   /* 垂直居中 */
+  gap: 8px;                              /* 元素间距 */
 }
 
 .sidebar-header::before {
@@ -129,47 +158,57 @@
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* Main Content */
+/* ================================================
+   📱 主内容区域
+   ================================================ */
 .home-main {
-  flex: 1;
-  min-width: 0;
+  flex: 1;                               /* 弹性增长 */
+  min-width: 0;                          /* 最小宽度为0 */
 }
 
-/* Modern Search Bar */
+/* ================================================
+   🔍 现代化搜索栏
+   ================================================ */
 .home-search-section {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  padding: clamp(0.8rem, 2vw, 1.2rem);
-  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
-  display: flex;
-  align-items: center;
-  gap: clamp(0.5rem, 1vw, 0.8rem);
-  box-shadow: var(--glass-shadow);
-  transition: var(--transition);
-  width: 100%;
-  box-sizing: border-box;
+  background: var(--card-bg);            /* 背景色 */
+  backdrop-filter: blur(12px);           /* 背景模糊 */
+  border: 1px solid var(--glass-border); /* 边框 */
+  border-radius: var(--radius-xl);       /* 超大圆角 */
+  padding: clamp(0.8rem, 2vw, 1.2rem);    /* 响应式内边距 */
+  margin-bottom: clamp(1rem, 2.5vw, 1.5rem); /* 响应式底部外边距 */
+  display: flex;                         /* 弹性布局 */
+  align-items: center;                   /* 垂直居中 */
+  gap: clamp(0.5rem, 1vw, 0.8rem);        /* 响应式间距 */
+  box-shadow: var(--glass-shadow);       /* 阴影效果 */
+  transition: var(--transition);         /* 过渡动画 */
+  width: 100%;                           /* 宽度100% */
+  box-sizing: border-box;                /* 包含边框的盒模型 */
 }
 
+/* ================================================
+   🔍 搜索栏获得焦点时的效果
+   ================================================ */
 .home-search-section:focus-within {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);           /* 向上移动2px */
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.15); /* 强化阴影 */
+  border-color: rgba(99, 102, 241, 0.3); /* 边框颜色变化 */
 }
 
+/* ================================================
+   🔤 搜索输入框
+   ================================================ */
 .home-search-input {
-  flex: 1;
-  padding: clamp(0.7rem, 1.2vw, 0.9rem) clamp(1rem, 1.5vw, 1.25rem);
-  border: 2px solid transparent;
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: var(--radius-lg);
-  font-size: clamp(0.9rem, 1.2vw, 1rem);
-  outline: none;
-  transition: var(--transition);
-  color: var(--text-primary);
-  min-width: 0;
-  box-sizing: border-box;
+  flex: 1;                               /* 弹性增长 */
+  padding: clamp(0.7rem, 1.2vw, 0.9rem) clamp(1rem, 1.5vw, 1.25rem); /* 响应式内边距 */
+  border: 2px solid transparent;         /* 透明边框 */
+  background: rgba(255, 255, 255, 0.6);  /* 半透明白色背景 */
+  border-radius: var(--radius-lg);       /* 大圆角 */
+  font-size: clamp(0.9rem, 1.2vw, 1rem);  /* 响应式字体大小 */
+  outline: none;                         /* 无轮廓线 */
+  transition: var(--transition);         /* 过渡动画 */
+  color: var(--text-primary);            /* 文字颜色 */
+  min-width: 0;                          /* 最小宽度为0 */
+  box-sizing: border-box;                /* 包含边框的盒模型 */
 }
 
 .home-search-input:focus {

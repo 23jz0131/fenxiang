@@ -1,0 +1,310 @@
+@startuml
+' 極愛奶茶电商比价システム 配置図
+
+' システム全体の配置構成
+package "クライアント層" {
+    actor "エンドユーザー" as user
+    [Webブラウザ] as browser
+    [モバイルアプリ] as mobileApp
+}
+
+package "プレゼンテーション層" {
+    [Reactフロントエンド] as frontend #LightBlue
+    [Vite開発サーバー] as viteServer
+    [Nginxリバースプロキシ] as nginx
+}
+
+package "アプリケーション層" {
+    [Spring Bootバックエンド] as backend #LightGreen
+    [JWT認証サーバー] as authServer
+    [APIゲートウェイ] as apiGateway
+}
+
+package "ビジネスロジック層" {
+    [ユーザーサービス] as userService
+    [商品比価サービス] as priceCompareService
+    [コミュニティサービス] as communityService
+    [通知サービス] as notificationService
+}
+
+package "データ層" {
+    [TiDB Cloudデータベース] as database #LightYellow
+    [Redisキャッシュ] as redisCache
+    [ファイルストレージ] as fileStorage
+}
+
+package "外部サービス層" {
+    [楽天市場API] as rakutenAPI
+    [YahooショッピングAPI] as yahooAPI
+    [Cloudinary画像ストレージ] as cloudinary
+}
+
+' 配置接続関係
+user --> browser : アクセス
+user --> mobileApp : アクセス
+
+browser --> nginx : HTTPリクエスト
+mobileApp --> nginx : APIリクエスト
+
+nginx --> frontend : 静的コンテンツ配信
+nginx --> apiGateway : APIルーティング
+
+apiGateway --> backend : ビジネスロジック
+backend --> authServer : 認証処理
+
+backend --> userService : ユーザー管理
+backend --> priceCompareService : 比価処理
+backend --> communityService : コミュニティ機能
+backend --> notificationService : 通知処理
+
+userService --> database : データ永続化
+priceCompareService --> database : 商品データ
+communityService --> database : コミュニティデータ
+notificationService --> database : 通知データ
+
+userService --> redisCache : セッションキャッシュ
+priceCompareService --> redisCache : 検索結果キャッシュ
+
+backend --> rakutenAPI : 商品情報取得
+backend --> yahooAPI : 商品情報取得
+backend --> cloudinary : 画像アップロード
+
+note top of frontend
+  フロントエンド構成:
+  • React 18.x + TypeScript
+  • レスポンシブデザイン対応
+  • PWA対応（プログレッシブウェブアプリ）
+end note
+
+note bottom of database
+  データベース構成:
+  • TiDB Cloud (AWS Tokyoリージョン)
+  • マスタースレーブ構成
+  • 自動バックアップ有効
+end note
+@enduml
+
+@startuml
+' ネットワーク配置図
+
+actor "ユーザー" as client
+
+rectangle "インターネットエッジ" {
+    [CDN配信ネットワーク] as cdn
+    [DNSルーティング] as dns
+    [SSL証明書管理] as sslManager
+}
+
+rectangle "セキュリティ層" {
+    [Webアプリケーションファイアウォール] as waf
+    [DDoSプロテクション] as ddosProtection
+    [認証ゲートウェイ] as authGateway
+}
+
+rectangle "ロードバランシング層" {
+    [グローバルロードバランサー] as globalLB
+    [リージョンロードバランサー] as regionalLB
+    [ヘルスチェックモニター] as healthMonitor
+}
+
+rectangle "アプリケーション層" {
+    [フロントエンドクラスター] as frontendCluster
+    [バックエンドAPIクラスター] as backendCluster
+    [WebSocketサーバー] as websocketServers
+}
+
+rectangle "データストレージ層" {
+    [TiDB Cloudマスター] as masterDB
+    [TiDB Cloudリードレプリカ] as replicaDB
+    [Redisキャッシュクラスター] as redisCluster
+    [オブジェクトストレージ] as objectStorage
+}
+
+rectangle "モニタリング層" {
+    [パフォーマンス監視] as performanceMonitor
+    [ログ収集システム] as logCollector
+    [アラート通知] as alertSystem
+}
+
+' ネットワークフロー
+client --> cdn : コンテンツリクエスト
+cdn --> dns : ドメイン解決
+dns --> sslManager : 証明書検証
+
+sslManager --> waf : セキュリティスキャン
+waf --> ddosProtection : 攻撃検知
+ddosProtection --> authGateway : 認証チェック
+
+authGateway --> globalLB : トラフィック分散
+globalLB --> regionalLB : リージョン選択
+regionalLB --> healthMonitor : サービス状態確認
+
+healthMonitor --> frontendCluster : 静的コンテンツ配信
+healthMonitor --> backendCluster : APIリクエスト処理
+backendCluster --> websocketServers : リアルタイム通信
+
+backendCluster --> masterDB : データ書き込み
+backendCluster --> replicaDB : データ読み取り
+backendCluster --> redisCluster : キャッシュ操作
+backendCluster --> objectStorage : ファイルストレージ
+
+performanceMonitor --> backendCluster : メトリクス収集
+logCollector --> backendCluster : ログ収集
+alertSystem --> performanceMonitor : 異常通知
+
+note right of cdn
+  CDN構成:
+  • グローバルエッジネットワーク
+  • 静的アセット最適化
+  • 地理的位置ベースの配信
+end note
+
+note left of masterDB
+  データベース冗長化:
+  • マスタースレーブ同期
+  • 自動フェイルオーバー
+  • リージョン間レプリケーション
+end note
+@enduml
+
+@startuml
+' インフラストラクチャ配置図
+
+folder "開発環境" {
+    [ローカル開発ワークステーション] as devWorkstation
+    [Docker Desktop] as dockerDesktop
+    [IntelliJ IDEA] as ide
+    [VS Code] as vscode
+}
+
+folder "継続的インテグレーション" {
+    [GitHubリポジトリ] as githubRepo
+    [Jenkins CIサーバー] as jenkins
+    [自動テストスイート] as testSuite
+    [コード品質チェック] as codeQuality
+}
+
+folder "コンテナ化環境" {
+    [Dockerイメージレジストリ] as dockerRegistry
+    [コンテナオーケストレーション] as containerOrchestration
+    [イメージビルドパイプライン] as imagePipeline
+}
+
+folder "クラウドデプロイメント" {
+    [Renderクラウドプラットフォーム] as renderPlatform
+    [自動スケーリンググループ] as autoScaling
+    [リソースモニタリング] as resourceMonitor
+}
+
+folder "データベース管理" {
+    [TiDB Cloud管理コンソール] as tidbConsole
+    [バックアップスケジューラ] as backupScheduler
+    [パフォーマンスチューニング] as perfTuning
+}
+
+folder "運用監視" {
+    [Prometheus監視] as prometheus
+    [Grafanaダッシュボード] as grafana
+    [Slack通知チャネル] as slackAlerts
+}
+
+' ワークフロー接続
+devWorkstation --> githubRepo : コードプッシュ
+githubRepo --> jenkins : CIトリガー
+jenkins --> testSuite : 自動テスト実行
+jenkins --> codeQuality : コード分析
+
+jenkins --> dockerRegistry : イメージビルド
+dockerRegistry --> containerOrchestration : デプロイ準備
+containerOrchestration --> imagePipeline : イメージ管理
+
+imagePipeline --> renderPlatform : 本番デプロイ
+renderPlatform --> autoScaling : リソース調整
+renderPlatform --> resourceMonitor : パフォーマンス監視
+
+tidbConsole --> backupScheduler : バックアップ管理
+tidbConsole --> perfTuning : 最適化実施
+
+prometheus --> renderPlatform : メトリクス収集
+grafana --> prometheus : ダッシュボード表示
+slackAlerts --> grafana : アラート通知
+
+note top of devWorkstation
+  開発環境設定:
+  • ローカルポート: 3000(フロント) / 9090(バック)
+  • ホットリロード対応
+  • デバッグツール完備
+end note
+
+note bottom of renderPlatform
+  本番環境仕様:
+  • 自動スケーリング対応
+  • 99.9%稼働率保証
+  • グローバルCDN統合
+end note
+@enduml
+
+@startuml
+' セキュリティ配置図
+
+package "認証認可層" {
+    [JWTトークン管理] as jwtManager
+    [OAuth 2.0プロバイダー] as oauthProvider
+    [セッション管理] as sessionManager
+}
+
+package "データ保護層" {
+    [データ暗号化エンジン] as encryptionEngine
+    [キー管理サービス] as keyManagement
+    [PIIデータマスキング] as piiMasking
+}
+
+package "ネットワークセキュリティ" {
+    [ファイアウォールルール] as firewallRules
+    [侵入検知システム] as idsSystem
+    [セキュリティログ] as securityLogs
+}
+
+package "アプリケーションセキュリティ" {
+    [入力検証モジュール] as inputValidation
+    [SQLインジェクション防止] as sqlInjectionPrevention
+    [クロスサイトスクリプティング防御] as xssProtection
+}
+
+package "監査・コンプライアンス" {
+    [アクセスログ監査] as accessAudit
+    [セキュリティイベント監視] as securityMonitoring
+    [コンプライアンスレポート] as complianceReports
+}
+
+' セキュリティフロー
+jwtManager --> oauthProvider : トークン発行
+oauthProvider --> sessionManager : セッション管理
+
+sessionManager --> encryptionEngine : 機密データ暗号化
+encryptionEngine --> keyManagement : 暗号鍵管理
+keyManagement --> piiMasking : 個人情報保護
+
+firewallRules --> idsSystem : 不正アクセス検知
+idsSystem --> securityLogs : セキュリティイベント記録
+
+inputValidation --> sqlInjectionPrevention : SQL攻撃防止
+sqlInjectionPrevention --> xssProtection : XSS攻撃防御
+
+accessAudit --> securityMonitoring : アクセス監査
+securityMonitoring --> complianceReports : コンプライアンス確認
+
+note right of jwtManager
+  認証セキュリティ:
+  • JWTトークン有効期限管理
+  • リフレッシュトークン機構
+  • 多要素認証対応
+end note
+
+note left of firewallRules
+  ネットワーク防護:
+  • レイヤー7フィルタリング
+  • 異常トラフィック検知
+  • 自動ブロック機能
+end note
+@enduml
