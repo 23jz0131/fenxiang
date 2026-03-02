@@ -15,18 +15,27 @@ interface Disclosure {
 }
 
 const MyTipPage: React.FC = () => {
-  const [disclosures, setDisclosures] = useState<Disclosure[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
+  // ==================== 状态管理 ====================
+  // 📊 投稿数量管理：存储用户的所有投稿数据
+  const [disclosures, setDisclosures] = useState<Disclosure[]>([]);  
+  
+  // ⏳ 加载状态管理：控制数据显示和加载动画
+  const [loading, setLoading] = useState(true);                      
+  
+  // 📝 表单显示状态：控制新规投稿表单的显示/隐藏
+  const [showForm, setShowForm] = useState(false);                   
+  
+  // 🔍 展开状态管理：记录哪些投稿项目被展开查看详情
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
   
-  // Form state
+  // ==================== 表单状态 ====================
+  // 投稿表单数据状态管理
   const [formData, setFormData] = useState({
-    title: '',
-    content: '',
-    link: '',
-    price: '',
-    imgUrls: [] as string[]
+    title: '',        // 商品标题/名称
+    content: '',      // 商品描述内容
+    link: '',         // 商品购买链接
+    price: '',        // 商品价格
+    imgUrls: [] as string[]  // 图片URL数组（最多4张）
   });
 
   useEffect(() => {
@@ -58,14 +67,31 @@ const MyTipPage: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
+  /**
+   * 📥 投稿数量加载函数
+   * 从后端API获取当前用户的投稿数据并更新状态
+   * 实现数量统计和列表显示的核心逻辑
+   */
   const loadDisclosures = async () => {
     try {
+      // 开始加载，显示加载状态
       setLoading(true);
+      
+      // 调用API获取用户投稿数据（第1页，每页100条）
       const res = await disclosureApi.getMyDisclosure(1, 100);
+      
+      // 更新投稿列表状态，影响数量显示
       setDisclosures(res.data.data || []);
+      
+      // 记录加载成功的投稿数量
+      console.log('成功加载投稿数量:', res.data.data?.length || 0);
+      
     } catch (err) {
-      // 处理错误
+      // 错误处理：保持空数组状态
+      console.error('加载投稿数据失败:', err);
+      setDisclosures([]);
     } finally {
+      // 无论成功失败都要结束加载状态
       setLoading(false);
     }
   };
@@ -101,10 +127,12 @@ const MyTipPage: React.FC = () => {
     }
   };
 
+  // ==================== 表单提交处理 ====================
+  // 处理投稿表单提交，包含数据验证和API调用
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // フロントエンドバリデーション
+    // 前端数据验证
     if (formData.title.length > 200) {
         alert('商品名/タイトルは200文字以内で入力してください。');
         return;
@@ -118,6 +146,7 @@ const MyTipPage: React.FC = () => {
         return;
     }
     
+    // 价格验证（0-1亿日元范围）
     const priceNum = Number(formData.price);
     if (isNaN(priceNum) || priceNum < 0 || priceNum > 100000000) {
         alert('価格は0〜1億円の範囲で入力してください。');
@@ -125,19 +154,22 @@ const MyTipPage: React.FC = () => {
     }
 
     try {
+      // 调用投稿API提交数据
       await disclosureApi.add({
-        title: formData.title,
-        content: formData.content,
-        link: formData.link,
-        disclosurePrice: Number(formData.price),
-        imgUrl: formData.imgUrls.join(',') // 将数组用逗号连接成字符串
+        title: formData.title,                    // 商品标题
+        content: formData.content,                // 商品描述
+        link: formData.link,                      // 购买链接
+        disclosurePrice: Number(formData.price),  // 价格（转换为数字）
+        imgUrl: formData.imgUrls.join(',')        // 图片URL数组转为逗号分隔字符串
       });
-      alert('投稿しました！審査をお待ちください。'); // Submitted! Please wait for review.
-      setShowForm(false);
+      
+      alert('投稿しました！審査をお待ちください。');
+      setShowForm(false);  // 关闭表单
+      // 重置表单数据
       setFormData({ title: '', content: '', link: '', price: '', imgUrls: [] });
-      loadDisclosures();
+      loadDisclosures();   // 重新加载投稿列表
     } catch (err) {
-      alert('投稿に失敗しました。'); // Failed to submit.
+      alert('投稿に失敗しました。');
       console.error(err);
     }
   };
@@ -176,10 +208,12 @@ const MyTipPage: React.FC = () => {
     }
   };
 
+  // ==================== 图片上传处理 ====================
+  // 处理用户选择的图片文件上传
   const handleFileChange = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     
-    // 检查数量限制
+    // 检查图片数量限制（最多4张）
     if (formData.imgUrls.length + files.length > 4) {
         alert('画像は最大4枚までです');
         return;
@@ -187,16 +221,20 @@ const MyTipPage: React.FC = () => {
 
     const newUrls: string[] = [];
 
+    // 逐个处理上传的图片文件
     for (let i = 0; i < files.length; i++) {
         const file = files[i];
+        // 验证文件类型是否为图片
         if (!file.type.startsWith('image/')) {
             alert('画像ファイルを選択してください: ' + file.name);
             continue;
         }
 
         try {
+            // 调用通用API上传文件
             const res = await commonApi.upload(file);
             if (res.data && res.data.code === 200) {
+                // 上传成功，保存返回的图片URL
                 newUrls.push(res.data.data);
             } else {
                 alert('アップロード失敗: ' + file.name);
@@ -207,6 +245,7 @@ const MyTipPage: React.FC = () => {
         }
     }
 
+    // 更新表单状态，将新上传的图片URL添加到数组中
     setFormData(prev => ({ ...prev, imgUrls: [...prev.imgUrls, ...newUrls] }));
   };
 
@@ -340,15 +379,20 @@ const MyTipPage: React.FC = () => {
           )}
         
           <div className="tip-content">
+            {/* 📊 投稿数量显示逻辑 */}
             {loading ? (
+              // ⏳ 加载中状态：显示加载动画
               <div className="loading-state">
                 <div className="loading-spinner"></div>
                 <span>読み込み中...</span>
               </div>
             ) : disclosures.length === 0 ? (
+              // 🚫 无数据状态：显示空列表提示
               <div className="no-tips">投稿履歴がありません</div>
             ) : (
+              // ✅ 有数据状态：显示实际投稿列表和数量
               <div className="tip-list">
+                {/* 🔢 投稿数量：通过map循环渲染每个投稿项目 */}
                 {disclosures.map((item) => (
                   <div key={item.disclosureId} className="tip-item">
                     <div className="tip-item-header">

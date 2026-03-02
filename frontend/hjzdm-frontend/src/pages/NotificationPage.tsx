@@ -42,18 +42,22 @@ const NotificationPage: React.FC = () => {
   const load = async () => {
     try {
       setLoading(true);
+      console.log('开始加载通知列表');
       const res = await notificationApi.getMyNotifications();
       
       // 检查API响应
+      console.log('通知列表API响应:', res);
       if (res?.data?.code === 200) {
         setList(res.data?.data || []);
+        console.log('成功加载通知列表，数量:', res.data?.data?.length || 0);
       } else {
         throw new Error(res?.data?.message || '获取通知列表失败');
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error('加载通知列表失败:', e);
       setList([]); // 设置为空数组而不是保持原状态
-      alert('获取通知列表失败，请刷新页面重试');
+      const errorMessage = e.response?.data?.message || e.message || '未知错误';
+      alert(`获取通知列表失败: ${errorMessage}`);
     } finally {
       setLoading(false);
     }
@@ -71,19 +75,23 @@ const NotificationPage: React.FC = () => {
     setList(prev => prev.map(it => it.id === id ? { ...it, isRead: 1 } : it));
     
     try {
+      console.log('尝试标记通知为已读，通知ID:', id);
       const response = await notificationApi.markAsRead(id);
       
       // 检查API响应
+      console.log('API响应:', response);
       if (response?.data?.code !== 200) {
         throw new Error(response?.data?.message || '标记已读失败');
       }
       
       // 通知标记成功
-    } catch (e) {
+      console.log('通知标记为已读成功');
+    } catch (e: any) {
       console.error('标记通知为已读失败:', e);
       // 回滚到原始状态
       setList(originalList);
-      alert('通知标记失败，请稍后重试');
+      const errorMessage = e.response?.data?.message || e.message || '未知错误';
+      alert(`通知标记失败: ${errorMessage}`);
     }
   };
 
@@ -95,20 +103,24 @@ const NotificationPage: React.FC = () => {
     setList(prev => prev.map(it => ({ ...it, isRead: 1 })));
     
     try {
+      console.log('尝试标记所有通知为已读');
       const response = await notificationApi.markAllAsRead();
       
       // 检查API响应
+      console.log('API响应:', response);
       if (response?.data?.code !== 200) {
         throw new Error(response?.data?.message || '全部标记已读失败');
       }
       
       // 全ての通知を既読に設定
+      console.log('所有通知标记为已读成功');
       alert('所有通知已标记为已读');
-    } catch (e) {
+    } catch (e: any) {
       console.error('标记所有通知为已读失败:', e);
       // 回滚到原始状态
       setList(originalList);
-      alert('批量标记失败，请稍后重试');
+      const errorMessage = e.response?.data?.message || e.message || '未知错误';
+      alert(`批量标记失败: ${errorMessage}`);
     }
   };
 
@@ -118,9 +130,11 @@ const NotificationPage: React.FC = () => {
       const originalList = [...list];
       
       try {
+        console.log('尝试删除通知，通知ID:', id);
         const response = await notificationApi.deleteNotification(id);
         
         // 检查API响应
+        console.log('删除通知API响应:', response);
         if (response?.data?.code !== 200) {
           throw new Error(response?.data?.message || '删除通知失败');
         }
@@ -128,12 +142,14 @@ const NotificationPage: React.FC = () => {
         // 更新通知列表
         setList(prev => prev.filter(it => it.id !== id));
         // 通知削除成功
+        console.log('通知删除成功');
         alert('通知已删除');
-      } catch (e) {
+      } catch (e: any) {
         console.error('删除通知失败:', e);
         // 回滚到原始状态
         setList(originalList);
-        alert('通知删除失败，请稍后重试');
+        const errorMessage = e.response?.data?.message || e.message || '未知错误';
+        alert(`通知删除失败: ${errorMessage}`);
       }
     }
   };

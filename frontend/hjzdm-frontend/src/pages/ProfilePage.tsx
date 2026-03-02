@@ -215,16 +215,27 @@ const ProfilePage: React.FC = () => {
    * 機能IDに応じて適切なページにナビゲートする
    * @param id 機能カードID
    */
-  const handleFeatureClick = (id: number) => {
+  const handleFeatureClick = async (id: number) => {
     switch (id) {
       case 4:
         // マイ投稿ページに移動
         navigate('/my-tip');
         break;
       case 5:
-        // 最終確認時間を更新し、赤点を消去し、通知ページに移動
-        localStorage.setItem('last_notification_check_time', Date.now().toString());
-        navigate('/notifications');
+        try {
+          // 通知を既読にするAPIを呼び出す
+          await notificationApi.markAllAsRead();
+          // 通知カウントを更新
+          refreshNotificationCount();
+          // 最終確認時間を更新
+          localStorage.setItem('last_notification_check_time', Date.now().toString());
+          // 通知ページに移動
+          navigate('/notifications');
+        } catch (error) {
+          console.error('通知既読処理に失敗しました:', error);
+          // エラー時もページ遷移は行う
+          navigate('/notifications');
+        }
         break;
       default:
         break;

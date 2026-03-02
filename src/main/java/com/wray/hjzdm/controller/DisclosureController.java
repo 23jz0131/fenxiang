@@ -80,15 +80,21 @@ public class DisclosureController {
     }
 
     /**
-     * 新增爆料
+     * 新增用户投稿
+     * 处理用户提交的新投稿请求
+     * 会自动设置作者ID和创建时间
+     * 成功后会通知管理员进行审核
+     * 
+     * @param disclosure 投稿内容对象
+     * @return Result 操作结果
      */
     @PostMapping("/add")
     public Result addDisclosure(@RequestBody Disclosure disclosure) {
         boolean result = disclosureService.addDisclosure(disclosure);
         if (!result) {
-            return Result.error("新增爆料失败");
+            return Result.error("新增投稿失败");
         }
-        return Result.success("新增爆料成功");
+        return Result.success("新增投稿成功");
     }
 
     /**

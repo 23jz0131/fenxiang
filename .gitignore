@@ -5,7 +5,7 @@ frontend/hjzdm-frontend/node_modules/
 # Build outputs
 target/
 frontend/hjzdm-frontend/build/
-frontend/hjzdm-frontend/dist/
+dist/
 
 # IDE files
 .idea/
@@ -16,15 +16,7 @@ frontend/hjzdm-frontend/dist/
 *.log
 logs/
 
-# Database files
-*.db
-*.sqlite
-
-# Uploads directory
-uploads/
-
-# Cache files
-.cache/
+# OS generated files
 .DS_Store
 Thumbs.db
 
@@ -38,42 +30,17 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+uploads/
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Compiled files
+*.class
+*.jar
+*.war
+*.ear
 
-# Maven
-.mvn/
-mvnw
-mvnw.cmd
-
-# Gradle
-.gradle/
-build/
-
-# Package manager
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
-
-# Frontend cache
-frontend/hjzdm-frontend/.cache/
-frontend/hjzdm-frontend/tsconfig.tsbuildinfo
-
-# Test reports
-coverage/
-.jest/
-.nyc_output/
-
-# Documentation generation
-docs/
-apidocs/
+# Database
+*.db
+*.sqlite
 
 # Backup files
 *.bak

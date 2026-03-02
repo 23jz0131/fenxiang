@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { disclosureApi } from '../services/api';
+import { disclosureApi, notificationApi } from '../services/api';
 import './AdminDisclosurePage.css';
 
 interface Disclosure {
@@ -186,6 +186,18 @@ const AdminDisclosurePage: React.FC = () => {
       return;
     }
     load();
+    
+    // 管理者が管理画面にアクセスした際に通知を既読にする
+    const markNotificationsAsRead = async () => {
+      try {
+        await notificationApi.markAllAsRead();
+        console.log('管理者通知を既読にしました');
+      } catch (error) {
+        console.error('通知既読処理に失敗しました:', error);
+      }
+    };
+    
+    markNotificationsAsRead();
   }, [isAdmin, navigate, activeTab]);
 
   const audit = async (disclosureId: number, status: 1 | 2) => {

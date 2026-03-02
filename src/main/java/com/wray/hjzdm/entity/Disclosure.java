@@ -1,19 +1,15 @@
 package com.wray.hjzdm.entity;
-import java.io.Serializable;
-import java.util.Date;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
+
 import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import javax.persistence.*;
+import java.io.Serializable;
+import java.util.Date;
 
 /**
  * <b>[disclosure]数据持久化对象</b>
@@ -34,7 +30,8 @@ public class Disclosure implements Serializable {
     private static final long serialVersionUID = -34413042789873059L;
 
     /**
-     * 爆料id
+     * 投稿ID（主键，自增）
+     * 系统唯一标识每个投稿记录
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,101 +40,66 @@ public class Disclosure implements Serializable {
     private Long disclosureId;
 
     /**
-     * 商品id
+     * 关联商品ID（可选）
+     * 用于关联系统商品库中的商品信息
      */
     @Column(name = "GOODS_ID")
     private Long goodsId;
     /**
-     * 作者id
+     * 投稿作者ID
+     * 关联用户表，标识投稿的创建者
      */
     @Column(name = "AUTHOR")
     private Long author;
     /**
-     * 创建时间
+     * 投稿创建时间
+     * 记录投稿提交的具体时间戳
      */
     @Column(name = "CREATE_TIME")
     private Date createTime;
     /**
-     * 内容
+     * 投稿内容/商品描述
+     * 用户对商品的详细描述、使用体验、优惠说明等
      */
     @Column(name = "CONTENT")
     private String content;
     /**
-     * 爆料价格
+     * 商品爆料价格
+     * 用户提供的商品优惠价格或发现的价格信息
      */
     @Column(name = "DISCLOSURE_PRICE")
     private Double disclosurePrice;
 
     /**
-     * 订单截图
+     * 商品图片URL
+     * 存储商品图片链接，多个图片用逗号分隔
+     * 支持最多4张图片上传
      */
     @Column(name = "IMG_URL")
     private String imgUrl;
 
     /**
-     * 标题/商品名
+     * 投稿标题/商品名称
+     * 商品的品牌型号或简洁描述
      */
     @Column(name = "TITLE")
     private String title;
 
     /**
-     * 链接
+     * 商品购买链接
+     * 指向商品购买页面的URL地址
      */
     @Column(name = "LINK")
     private String link;
 
     /**
-     * 状态 0:审核中 1:通过 2:拒绝
+     * 投稿审核状态
+     * 0: 待审核（默认状态）
+     * 1: 审核通过（公开显示）
+     * 2: 审核拒绝（不显示）
      */
     @Column(name = "STATUS")
     private Integer status;
 
-    // 点赞收藏相关字段已删除
-    /*
-    // 以下字段用于返回给前端显示
-    @TableField(exist = false)
-    private Long likeCount; // 点赞数
-    
-    @TableField(exist = false)
-    private Boolean likedByCurrentUser; // 当前用户是否点赞
-    
-    @TableField(exist = false)
-    private Long collectCount; // 收藏数
-    
-    @TableField(exist = false)
-    private Boolean collectedByCurrentUser; // 当前用户是否收藏
 
-    // Getter和Setter方法
-    public Long getLikeCount() {
-        return likeCount != null ? likeCount : 0L;
-    }
-
-    public void setLikeCount(Long likeCount) {
-        this.likeCount = likeCount;
-    }
-
-    public Boolean getLikedByCurrentUser() {
-        return likedByCurrentUser != null ? likedByCurrentUser : false;
-    }
-
-    public void setLikedByCurrentUser(Boolean likedByCurrentUser) {
-        this.likedByCurrentUser = likedByCurrentUser;
-    }
-    
-    public Long getCollectCount() {
-        return collectCount != null ? collectCount : 0L;
-    }
-
-    public void setCollectCount(Long collectCount) {
-        this.collectCount = collectCount;
-    }
-
-    public Boolean getCollectedByCurrentUser() {
-        return collectedByCurrentUser != null ? collectedByCurrentUser : false;
-    }
-
-    public void setCollectedByCurrentUser(Boolean collectedByCurrentUser) {
-        this.collectedByCurrentUser = collectedByCurrentUser;
-    }
-    */
 }
